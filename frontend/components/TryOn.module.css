@@ -1,0 +1,305 @@
+.modal {
+  margin: auto;
+  width: min(896px, 96vw);
+  max-height: 92dvh;
+  border-radius: 24px;
+  background: white;
+  color: #1e222a;
+  font-size: 12px;
+  box-shadow: 0 20px 60px #0003;
+  overflow: auto;
+  padding: 0;
+}
+.modal::backdrop {
+  background: #111a;
+  backdrop-filter: blur(4px);
+}
+.modal header,
+.modal h3,
+.modal button,
+.tabs,
+.actions,
+.objects {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.modal header {
+  padding: 16px 24px;
+  gap: 12px;
+  border-bottom: 1px solid #eee;
+  flex-wrap: wrap;
+}
+.modal h2 {
+  font-size: 18px;
+  font-weight: 800;
+}
+.modal header i {
+  display: grid;
+  place-items: center;
+  background: #1e222a;
+  color: #e66a50;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+.modal p {
+  color: #717b90;
+  font-weight: 500;
+}
+.modal button {
+  background: white;
+  color: #414e61;
+  border: 1px solid #dfe5ed;
+  border-radius: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  justify-content: center;
+  cursor: pointer;
+}
+.modal button:hover {
+  border-color: #e46c51;
+}
+.modal button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.modal button[aria-pressed="true"],
+.modal footer button {
+  background: #1e222a;
+  color: white;
+  border-color: transparent;
+}
+.tabs,
+.modal header > button {
+  background: #f3f4f6;
+  padding: 4px;
+  border-radius: 12px;
+  width: fit-content;
+}
+.modal header > button {
+  width: 36px;
+  height: 36px;
+  border: none;
+}
+.tabs button,
+.box > button {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+}
+.grid section,
+.grid aside {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 24px;
+  min-width: 0;
+}
+.grid section {
+  background: #f6f3ef;
+}
+.objects button {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 9px;
+}
+.objects span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.box {
+  padding: 9px 12px;
+  border: 1px solid #dfe5ed;
+  border-radius: 16px;
+  background: white;
+  font-size: 11px;
+  color: #546176;
+}
+.box p {
+  margin: 6px 4px 0;
+  font-size: 11px;
+}
+.box > button {
+  display: inline-flex;
+  background: #f3f4f6;
+  margin: 0 6px;
+}
+.box .link {
+  display: block;
+  background: white;
+  color: #e46546;
+  padding: 6px 0 0;
+  margin: 0;
+}
+.box label {
+  display: flex;
+  justify-content: space-between;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.actions button {
+  padding: 5px 12px;
+}
+.modal .accent,
+.card small {
+  background: #e66a50;
+  color: white;
+  border: none;
+}
+.scene {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #cfd5dc;
+}
+.scene canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+.scene > b,
+.scene > button {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.scene > b {
+  background: #13161ece;
+  color: white;
+  pointer-events: none;
+}
+.scene > button + b {
+  right: 13px;
+  left: auto;
+}
+.scene > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 82%;
+  padding: 20px;
+  background: #000b;
+  color: white;
+  border-radius: 18px;
+  text-align: center;
+}
+.scene div button {
+  margin: 12px auto 0;
+}
+.modal h3 {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+.modal h3 svg,
+.actions button:nth-child(3) svg {
+  color: #e66a50;
+}
+.modal button.card {
+  display: block;
+  position: relative;
+  background: #faf9f6;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid #e4e7ed;
+  color: #1e222a;
+}
+.modal .card[aria-pressed="true"] {
+  background: #fdf3ef;
+  color: #1e222a;
+  border-color: #e66a50;
+}
+.card strong {
+  font-size: 18px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.card small {
+  font-size: 10px;
+  padding: 2px 9px;
+  border-radius: 12px;
+}
+.card span,
+.grid aside > p {
+  font-size: 11px;
+  color: #919cb0;
+  font-weight: 500;
+}
+.card:after {
+  content: "";
+  position: absolute;
+  right: 16px;
+  top: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #ced5df;
+  background: white;
+  display: grid;
+  place-items: center;
+}
+.card[aria-pressed="true"]:after {
+  content: "✓";
+  background: #e66a50;
+  color: white;
+  border: none;
+}
+.grid footer {
+  margin-top: auto;
+  border-top: 1px solid #eee;
+  padding-top: 16px;
+}
+.grid footer button {
+  width: 100%;
+  height: 48px;
+  font-size: 14px;
+}
+@media (max-width: 750px) {
+  .grid {
+    display: block;
+  }
+  .grid section,
+  .grid aside,
+  .modal header {
+    padding: 12px;
+  }
+  .modal header i {
+    display: none;
+  }
+  .modal header > div:first-of-type {
+    flex-basis: 100%;
+  }
+  .modal header > button {
+    margin-left: auto;
+  }
+  .tabs button,
+  .objects button,
+  .scene > b,
+  .scene > button {
+    font-size: 10px;
+    padding: 6px;
+  }
+  .scene > div {
+    padding: 9px;
+  }
+  .box > button {
+    padding: 4px 7px;
+    margin: 0 3px;
+  }
+}
