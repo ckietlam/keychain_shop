@@ -1,0 +1,254 @@
+[
+  {
+    "route": "/api/products",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/products/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/categories",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/categories/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/images/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/customer-images/stream",
+    "legacyStatus": 400,
+    "djangoStatus": 400,
+    "match": false
+  },
+  {
+    "route": "/api/users",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/users/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/users/email/:email",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/search",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/orders",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/orders/my-orders",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/orders/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/admin/orders/stats",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/orders",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/orders/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/products",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/products/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/images/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/categories",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/categories/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/merchants",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/merchants/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/users",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/users/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/users/email/:email",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/bulk-upload",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/admin/bulk-upload/:batchId",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/payments/sepay/status/:orderCode",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/order-product",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/order-product/:id",
+    "legacyStatus": 404,
+    "djangoStatus": 404,
+    "match": false
+  },
+  {
+    "route": "/api/slugs/:slug",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/variants/product/:productId",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/variants/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  },
+  {
+    "route": "/api/notifications/:userId/unread-count",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/notifications/:userId",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/merchants",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/merchants/:id",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/bulk-upload",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/api/bulk-upload/:batchId",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/health",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": true
+  },
+  {
+    "route": "/rate-limit-info",
+    "legacyStatus": 200,
+    "djangoStatus": 200,
+    "match": false
+  }
+]
