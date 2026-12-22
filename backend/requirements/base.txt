@@ -1,0 +1,8 @@
+Django>=5.2,<5.3
+djangorestframework>=3.16,<4
+mysqlclient>=2.2,<3
+bcrypt>=4.3,<6
+PyJWT>=2.10,<3
+drf-spectacular>=0.28,<1
+django-cors-headers>=4.7,<5
+azure-storage-blob>=12.25,<13

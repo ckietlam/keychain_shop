@@ -27,7 +27,7 @@ MySQL 8 dùng volume riêng, chỉ mở 127.0.0.1:33306. Giá trị demo dành c
 
 ## Frontend
 
-Dữ liệu `seed_demo` dùng hình minh họa móc khóa từ `frontend/public`. Sản phẩm **Móc khóa tên của bạn** có size 6, 8 và 10 cm với giá 45.000, 55.000 và 65.000 VND. Size 10 cm dùng để thử đặt trước. Chạy lại seed bổ sung biến thể thiếu và giữ giá, tồn kho của biến thể đã có. AR vẫn tắt trên dữ liệu demo.
+Dữ liệu `seed_demo` dùng hình minh họa móc khóa từ `frontend/public`. Sản phẩm **Móc khóa tên của bạn** có size 6, 8 và 10 cm với giá 45.000, 55.000 và 65.000 VND. Size 10 cm dùng để thử đặt trước. Chạy lại seed bổ sung biến thể thiếu và giữ giá, tồn kho của biến thể đã có. Sản phẩm dùng ảnh ba góc có thể [ướm thử qua camera hoặc ảnh nền](docs/migration/13-feature-regression.md).
 
 Dùng Node.js 22 và npm 10, chạy trong frontend/. Tạo .env.local theo .env.example và đặt thêm INTERNAL_API_BASE_URL=http://localhost:3001. Đặt NEXT_PUBLIC_API_BASE_URL=http://localhost:3001 và DATABASE_URL=mysql://demo:demo@127.0.0.1:33306/craft3d khi dùng DB demo sau khi đã tạo bảng User. ADMIN_API_KEY và INTERNAL_API_SECRET chỉ dùng phía server và phải khớp backend.
 
@@ -38,9 +38,8 @@ npx tsc --noEmit
 npm run dev
 ~~~
 
-**Django sở hữu schema mới.** Prisma phía frontend chỉ dùng prisma generate. Cấm prisma db push, npm run db:push, prisma migrate và các script đồng bộ schema cũ trên DB mới. Không dùng chung DB ghi giữa Express và Django. Tài liệu trong docs/archive/ chỉ là tư liệu lịch sử.
+**Django sở hữu schema mới.** Prisma phía frontend chỉ dùng prisma generate. Cấm prisma db push, npm run db:push, prisma migrate và các script đồng bộ schema cũ trên DB mới. Không dùng chung DB ghi giữa Express và Django.
 
 ## Kiểm thử
 
-`make check` chạy Django check. `make test` dùng MySQL tạm. Dành DB đó cho pytest và dùng DB riêng cho đối chiếu có seed. Xem lệnh Newman, fixture và giới hạn kiểm chứng trong [báo cáo Giai đoạn 10](docs/migration/10-verification.md).
-# keychain_shop
+`make check` chạy Django check. `make test` dùng MySQL tạm. Dành DB đó cho pytest và dùng DB riêng cho đối chiếu có seed. Xem lệnh Newman, fixture và giới hạn kiểm chứng trong [báo cáo đối chiếu API](docs/migration/10-verification.md).

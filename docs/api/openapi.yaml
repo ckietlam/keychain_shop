@@ -1,0 +1,3828 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Craft3D API",
+    "version": "1.0.0",
+    "description": "Danh mục tuyến HTTP và quyền đã rà soát. Chi tiết payload xem tài liệu backend và mã nguồn."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3001"
+    }
+  ],
+  "paths": {
+    "/api/products": {
+      "get": {
+        "summary": "GET /api/products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "summary": "GET /api/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/categories": {
+      "get": {
+        "summary": "GET /api/categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/categories/{id}": {
+      "get": {
+        "summary": "GET /api/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/images/{id}": {
+      "get": {
+        "summary": "GET /api/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/images": {
+      "post": {
+        "summary": "POST /api/images",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/main-image": {
+      "post": {
+        "summary": "POST /api/main-image",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/customer-images": {
+      "post": {
+        "summary": "POST /api/customer-images",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Chủ"
+        }
+      }
+    },
+    "/api/customer-images/stream": {
+      "get": {
+        "summary": "GET /api/customer-images/stream",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Chủ"
+        }
+      }
+    },
+    "/api/users/forgot-password": {
+      "post": {
+        "summary": "POST /api/users/forgot-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/users/reset-password": {
+      "post": {
+        "summary": "POST /api/users/reset-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/users": {
+      "get": {
+        "summary": "GET /api/users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "GET /api/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/users/email/{email}": {
+      "get": {
+        "summary": "GET /api/users/email/:email",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/search": {
+      "get": {
+        "summary": "GET /api/search",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "summary": "GET /api/orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/orders/my-orders": {
+      "get": {
+        "summary": "GET /api/orders/my-orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Chủ"
+        }
+      }
+    },
+    "/api/orders/lookup": {
+      "post": {
+        "summary": "POST /api/orders/lookup",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Đối chiếu",
+          "user": "Chủ hoặc đối chiếu",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/orders/{id}": {
+      "get": {
+        "summary": "GET /api/orders/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Đối chiếu",
+          "user": "Chủ hoặc đối chiếu",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/orders/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/orders/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "400",
+          "user": "400",
+          "admin": "400"
+        }
+      }
+    },
+    "/api/admin/orders/stats": {
+      "get": {
+        "summary": "GET /api/admin/orders/stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/orders": {
+      "get": {
+        "summary": "GET /api/admin/orders",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/orders/{id}": {
+      "get": {
+        "summary": "GET /api/admin/orders/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/orders/{id}/status": {
+      "patch": {
+        "summary": "PATCH /api/admin/orders/:id/status",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/orders/{id}/notes": {
+      "post": {
+        "summary": "POST /api/admin/orders/:id/notes",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/orders/{id}/resend-email": {
+      "post": {
+        "summary": "POST /api/admin/orders/:id/resend-email",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/products": {
+      "get": {
+        "summary": "GET /api/admin/products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/admin/products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/products/{id}": {
+      "get": {
+        "summary": "GET /api/admin/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/products/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/images/{id}": {
+      "get": {
+        "summary": "GET /api/admin/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/images/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/images": {
+      "post": {
+        "summary": "POST /api/admin/images",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/categories": {
+      "get": {
+        "summary": "GET /api/admin/categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/admin/categories",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/categories/{id}": {
+      "get": {
+        "summary": "GET /api/admin/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/categories/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/merchants": {
+      "get": {
+        "summary": "GET /api/admin/merchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/admin/merchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/merchants/{id}": {
+      "get": {
+        "summary": "GET /api/admin/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/users/forgot-password": {
+      "post": {
+        "summary": "POST /api/admin/users/forgot-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/users/reset-password": {
+      "post": {
+        "summary": "POST /api/admin/users/reset-password",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "summary": "GET /api/admin/users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/admin/users",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/users/{id}": {
+      "get": {
+        "summary": "GET /api/admin/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/users/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/users/email/{email}": {
+      "get": {
+        "summary": "GET /api/admin/users/email/:email",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/bulk-upload": {
+      "post": {
+        "summary": "POST /api/admin/bulk-upload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "get": {
+        "summary": "GET /api/admin/bulk-upload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/admin/bulk-upload/{batchId}": {
+      "get": {
+        "summary": "GET /api/admin/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/admin/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/admin/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/payments/sepay/checkout-session": {
+      "post": {
+        "summary": "POST /api/payments/sepay/checkout-session",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Đối chiếu",
+          "user": "Chủ hoặc đối chiếu",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/payments/sepay/ipn": {
+      "post": {
+        "summary": "POST /api/payments/sepay/ipn",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Không"
+        }
+      }
+    },
+    "/api/payments/sepay/status/{orderCode}": {
+      "get": {
+        "summary": "GET /api/payments/sepay/status/:orderCode",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "orderCode",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Đối chiếu",
+          "user": "Chủ hoặc đối chiếu",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/order-product": {
+      "get": {
+        "summary": "GET /api/order-product",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/order-product",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/order-product/{id}": {
+      "get": {
+        "summary": "GET /api/order-product/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/order-product/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/order-product/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/slugs/{slug}": {
+      "get": {
+        "summary": "GET /api/slugs/:slug",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "slug",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/variants/product/{productId}": {
+      "get": {
+        "summary": "GET /api/variants/product/:productId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "productId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/variants/check-stock": {
+      "post": {
+        "summary": "POST /api/variants/check-stock",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/variants/{id}": {
+      "get": {
+        "summary": "GET /api/variants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/notifications/{userId}/unread-count": {
+      "get": {
+        "summary": "GET /api/notifications/:userId/unread-count",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/notifications/{userId}": {
+      "get": {
+        "summary": "GET /api/notifications/:userId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/notifications/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/notifications/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "userId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/notifications": {
+      "post": {
+        "summary": "POST /api/notifications",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/notifications/mark-read": {
+      "post": {
+        "summary": "POST /api/notifications/mark-read",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/notifications/bulk": {
+      "delete": {
+        "summary": "DELETE /api/notifications/bulk",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/merchants": {
+      "get": {
+        "summary": "GET /api/merchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "post": {
+        "summary": "POST /api/merchants",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/merchants/{id}": {
+      "get": {
+        "summary": "GET /api/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/merchants/:id",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/bulk-upload": {
+      "post": {
+        "summary": "POST /api/bulk-upload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "get": {
+        "summary": "GET /api/bulk-upload",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/bulk-upload/{batchId}": {
+      "get": {
+        "summary": "GET /api/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "put": {
+        "summary": "PUT /api/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/bulk-upload/:batchId",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batchId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "204": {
+            "description": "Xóa thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Không",
+          "admin": "Có"
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "summary": "GET /health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/rate-limit-info": {
+      "get": {
+        "summary": "GET /rate-limit-info",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "POST /api/auth/register",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "POST /api/auth/login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "201": {
+            "description": "Tạo bản ghi"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Có",
+          "user": "Có",
+          "admin": "Có"
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "summary": "GET /api/auth/me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "400": {
+            "description": "Đầu vào không hợp lệ"
+          },
+          "401": {
+            "description": "Thiếu hoặc sai xác thực"
+          },
+          "403": {
+            "description": "Không có quyền"
+          },
+          "404": {
+            "description": "Không tìm thấy"
+          },
+          "429": {
+            "description": "Quá hạn mức"
+          }
+        },
+        "x-roles": {
+          "guest": "Không",
+          "user": "Chủ",
+          "admin": "Chủ"
+        }
+      }
+    }
+  }
+}

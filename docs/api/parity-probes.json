@@ -1,0 +1,1038 @@
+[
+  {
+    "endpoint": "GET /api/products",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.0.variants.0.costPrice",
+      "$.0.variants.0.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "GET /api/products/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.variants.0.costPrice",
+      "$.variants.0.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "GET /api/categories",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/categories/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/images/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/users/forgot-password",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/users/reset-password",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/users",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/search",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.products.0.variants.0.costPrice",
+      "$.products.0.variants.0.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "POST /api/orders",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.details.0",
+      "$.details.1",
+      "$.details.2",
+      "$.details.3",
+      "$.details.4",
+      "$.details.phone",
+      "$.details.email",
+      "$.details.items"
+    ]
+  },
+  {
+    "endpoint": "POST /api/orders/lookup",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/orders/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.internalNotes",
+      "$.products.0.variant.costPrice",
+      "$.products.0.variant.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/orders/:id",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/payments/sepay/checkout-session",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/payments/sepay/ipn",
+    "role": "Guest",
+    "expressStatus": 401,
+    "djangoStatus": 401,
+    "match": false,
+    "changedFields": [
+      "$.message"
+    ]
+  },
+  {
+    "endpoint": "GET /api/payments/sepay/status/:orderCode",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/slugs/:slug",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.variants.0.costPrice",
+      "$.variants.0.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "GET /api/variants/product/:productId",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.0.costPrice",
+      "$.0.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "POST /api/variants/check-stock",
+    "role": "Guest",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/variants/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.costPrice",
+      "$.isCostAudited"
+    ]
+  },
+  {
+    "endpoint": "GET /api/merchants",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/merchants/:id",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /health",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /rate-limit-info",
+    "role": "Guest",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.general",
+      "$.auth",
+      "$.register",
+      "$.upload",
+      "$.search",
+      "$.orders",
+      "$.wishlist",
+      "$.products",
+      "$.users",
+      "$.lookup"
+    ]
+  },
+  {
+    "endpoint": "POST /api/customer-images",
+    "role": "User",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/customer-images/stream",
+    "role": "User",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/users/:id",
+    "role": "User",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/users/:id",
+    "role": "User",
+    "expressStatus": 404,
+    "djangoStatus": 403,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/users/email/:email",
+    "role": "User",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/orders/my-orders",
+    "role": "User",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": false,
+    "changedFields": [
+      "$.orders.0.internalNotes"
+    ]
+  },
+  {
+    "endpoint": "GET /api/notifications/:userId/unread-count",
+    "role": "User",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/notifications/:userId",
+    "role": "User",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/notifications/mark-read",
+    "role": "User",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/notifications/bulk",
+    "role": "User",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/notifications/:id",
+    "role": "User",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/notifications/:id",
+    "role": "User",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/products",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/products/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/products/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/categories",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/categories/:id",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/categories/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/images",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/images/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/images/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/main-image",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/users",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "DELETE /api/users/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/orders",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/orders/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/orders/stats",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/admin/orders",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/admin/orders/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PATCH /api/admin/orders/:id/status",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/admin/orders/:id/notes",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/admin/orders/:id/resend-email",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/products",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/products",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/products/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/admin/products/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/products/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/images/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/images",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/admin/images/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/images/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/categories",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/categories",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/categories/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/admin/categories/:id",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/categories/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/merchants",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/admin/merchants/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/merchants",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/admin/merchants/:id",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/merchants/:id",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/admin/users/forgot-password",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/admin/users/reset-password",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/users",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/users",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/users/:id",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/admin/users/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/users/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/users/email/:email",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/admin/bulk-upload",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/admin/bulk-upload",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/admin/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/admin/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/admin/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/order-product",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "POST /api/order-product",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/order-product/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/order-product/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/order-product/:id",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/notifications",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/merchants",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "PUT /api/merchants/:id",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/merchants/:id",
+    "role": "Admin",
+    "expressStatus": 500,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "POST /api/bulk-upload",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "GET /api/bulk-upload",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "GET /api/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 200,
+    "djangoStatus": 200,
+    "match": true,
+    "changedFields": []
+  },
+  {
+    "endpoint": "PUT /api/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 400,
+    "djangoStatus": 400,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  },
+  {
+    "endpoint": "DELETE /api/bulk-upload/:batchId",
+    "role": "Admin",
+    "expressStatus": 404,
+    "djangoStatus": 404,
+    "match": false,
+    "changedFields": [
+      "$.error",
+      "$.details"
+    ]
+  }
+]

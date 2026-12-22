@@ -1,0 +1,6 @@
+{
+  "devDependencies": {
+    "newman": "6.2.3",
+    "playwright-core": "1.66.1"
+  }
+}
