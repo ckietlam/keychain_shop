@@ -1,5 +1,7 @@
 """Transactional templates. Interpolated values are escaped by format_html."""
 
+from urllib.parse import urlencode
+
 from django.conf import settings
 from django.utils.html import format_html, format_html_join
 
@@ -56,7 +58,8 @@ def render(order, event: str) -> tuple[str, str]:
             for line in order.products.all()
         ),
     )
-    url = f"{settings.FRONTEND_URL.rstrip('/')}/order-confirmation/{order.order_code}"
+    query = urlencode({"code": order.order_code})
+    url = f"{settings.FRONTEND_URL.rstrip('/')}/order-lookup?{query}"
     html = format_html(
         '<div lang="vi" style="max-width:600px;margin:auto;font-family:Arial;color:#24343b"><h2>{}</h2><p>Chào {},</p><p>{}</p><table style="width:100%">{}</table><p>Phí giao hàng: {}</p><p><strong>Tổng cộng: {}</strong></p><a href="{}">Xem đơn hàng</a></div>',
         subject,

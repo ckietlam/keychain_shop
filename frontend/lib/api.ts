@@ -17,6 +17,9 @@ function resolveAdminProxyUrl(endpoint: string, method: string, baseUrl: string)
       endpoint.startsWith('/api/bulk-upload'));
 
   if (typeof window !== 'undefined') {
+    if (upperMethod === 'POST' && endpoint === '/api/orders') {
+      return endpoint;
+    }
     if (endpoint.startsWith('/api/admin')) {
       return endpoint;
     }

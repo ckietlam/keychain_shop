@@ -32,6 +32,14 @@ def test_templates(order, mailoutbox):
     assert Message.objects.filter(status="SENT").count() == 7
 
 
+def test_email_lookup_link_contains_only_encoded_order_code(order, settings):
+    settings.FRONTEND_URL = "http://localhost:3000/"
+    order.order_code = "MK-261219-A&B+?"
+    item = EmailOutboxService.enqueue(order, "ORDER_CONFIRMATION")
+    assert 'href="http://localhost:3000/order-lookup?code=MK-261219-A%26B%2B%3F"' in item.message
+    assert order.email not in item.message
+
+
 def test_lease(order, mailoutbox):
     EmailOutboxService.enqueue(order, "ORDER_CONFIRMATION")
     instant = now()
