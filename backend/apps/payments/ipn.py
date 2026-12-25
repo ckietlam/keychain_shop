@@ -17,7 +17,7 @@ from apps.orders.pricing import history
 
 def verified(request: Request) -> bool:
     """Gateway IPN uses a shared header secret, distinct from checkout signing."""
-    expected = settings.SEPAY_SECRET_KEY.encode()
+    expected = (settings.SEPAY_IPN_SECRET or settings.SEPAY_SECRET_KEY).encode()
     auth = request.headers.get("Authorization", "")
     if auth.lower().startswith("bearer "):
         auth = auth[7:]
@@ -28,6 +28,24 @@ def verified(request: Request) -> bool:
             request.headers.get("X-Sepay-Signature", ""),
             auth.strip(),
         )
+    )
+
+
+def is_sandbox_probe(payload: object) -> bool:
+    """SePay's setup wizard sends a fictitious invoice, never a payment."""
+    if settings.SEPAY_ENV != "sandbox" or not isinstance(payload, dict):
+        return False
+    order = payload.get("order")
+    if not isinstance(order, dict):
+        return False
+    data = order.get("custom_data")
+    order_id = order.get("order_id")
+    return (
+        isinstance(data, dict)
+        and data.get("test_mode") is True
+        and data.get("webhook_test") is True
+        and isinstance(order_id, str)
+        and order_id.startswith("TEST_ORDER_")
     )
 
 
@@ -86,9 +104,14 @@ class PaymentService:
                 "expected": order.total,
                 "received": amounts[0] if amounts else None,
             }
-        if order.payment_method not in ("SEPAY", "SEPAY_QR"):
+        switched = (
+            order.payment_method == "COD"
+            and order.payments.filter(provider="SEPAY", status="CANCELLED").exists()
+        )
+        if not switched and order.payment_method not in ("SEPAY", "SEPAY_QR"):
             return 400, {"error": "Invalid payment method"}
-        if order.payment_status in ("PAID", "REFUND_PENDING"):
+        already_collected = switched and order.payment_status == "PAID"
+        if not already_collected and order.payment_status in ("PAID", "REFUND_PENDING"):
             return 200, {
                 "success": True,
                 "message": f"Order already marked as {order.payment_status} (Idempotent replay)",
@@ -100,8 +123,14 @@ class PaymentService:
         if len(reference) > 191 or not isinstance(bank, str) or len(bank) > 191:
             return 400, {"error": "Invalid transaction"}
         previous = order.status
-        cancelled = previous == "CANCELLED"
-        order.payment_status = "REFUND_PENDING" if cancelled else "PAID"
+        refund_needed = previous == "CANCELLED" or already_collected
+        if switched and not refund_needed:
+            # The customer used a QR issued before switching. Never collect COD twice.
+            order.payments.filter(provider="COD", status="PENDING").update(
+                status="CANCELLED"
+            )
+            order.payment_method = "SEPAY"
+        order.payment_status = "REFUND_PENDING" if refund_needed else "PAID"
         if previous in ("PENDING", "PENDING_PAYMENT"):
             order.status = "CONFIRMED"
         payment = order.payments.filter(
@@ -109,13 +138,13 @@ class PaymentService:
         ).first() or Payment(order=order, provider="SEPAY")
         payment.amount = order.total
         payment.txn_ref = reference
-        payment.status = "REFUND_PENDING" if cancelled else "SUCCESS"
+        payment.status = "REFUND_PENDING" if refund_needed else "SUCCESS"
         payment.bank_code = bank
         payment.raw_response = payload
         payment.save()
         note = (
-            "Cần hoàn tiền thủ công cho đơn đã hủy"
-            if cancelled
+            "Cần đối soát và hoàn tiền thủ công"
+            if refund_needed
             else "Đã nhận thanh toán SePay"
         ) + f" · {reference}"
         history(order, "GATEWAY_WEBHOOK", note, previous)
@@ -125,10 +154,12 @@ class PaymentService:
             "orderCode": order.order_code,
             "message": "IPN processed successfully",
         }
-        if cancelled:
+        if refund_needed:
             result.update(
-                warning="ORDER_ALREADY_CANCELLED",
-                message="Đơn đã hủy, cần hoàn tiền thủ công.",
+                warning="COD_ALREADY_COLLECTED"
+                if already_collected
+                else "ORDER_ALREADY_CANCELLED",
+                message="Cần đối soát và hoàn tiền thủ công.",
             )
         else:
             EmailOutboxService.enqueue(order, "PAYMENT_SUCCESS")
@@ -142,6 +173,8 @@ class IPN(APIView):
     def post(self, request: Request) -> Response:
         if not verified(request):
             return Response({"error": "Unauthorized"}, status=401)
+        if is_sandbox_probe(request.data):
+            return Response({"success": True, "message": "Sandbox IPN test received"})
         try:
             status, body = PaymentService.apply(request.data)
         except IntegrityError as exc:

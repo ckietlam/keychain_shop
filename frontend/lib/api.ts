@@ -20,6 +20,8 @@ function resolveAdminProxyUrl(endpoint: string, method: string, baseUrl: string)
     if (upperMethod === 'POST' && endpoint === '/api/orders') {
       return endpoint;
     }
+    if (endpoint.startsWith('/api/customer/')) return endpoint;
+    if (endpoint.startsWith('/api/notifications/')) return endpoint.replace('/api/', '/api/customer/');
     if (endpoint.startsWith('/api/admin')) {
       return endpoint;
     }

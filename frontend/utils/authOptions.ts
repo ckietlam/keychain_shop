@@ -3,6 +3,7 @@ import GoogleProvider from "next-auth/providers/google";
 import bcrypt from "bcryptjs";
 import prisma from "@/utils/db";
 import { nanoid } from "nanoid";
+import { confirmExistingGoogle, readGoogleConfirmation } from "./googleConfirmation";
 
 const providers: any[] = [
   CredentialsProvider({
@@ -48,11 +49,29 @@ const providers: any[] = [
     }),
 ];
 
-if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+const googleId = process.env.GOOGLE_CLIENT_ID?.trim();
+const googleSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+if (googleId?.endsWith(".apps.googleusercontent.com") && googleSecret && !googleSecret.startsWith("your_")) {
   providers.push(
     GoogleProvider({
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+      clientId: googleId,
+      clientSecret: googleSecret,
+    }),
+    CredentialsProvider({
+      id: "google-confirm",
+      name: "Xác nhận đăng nhập Google",
+      credentials: { request: { type: "text" } },
+      async authorize(credentials) {
+        const proof = await readGoogleConfirmation(credentials?.request, true);
+        if (!proof) return null;
+        const user = await prisma.user.findFirst({
+          where: { id: proof.id, email: proof.email },
+          select: { id: true, email: true, role: true, name: true, lastname: true, phone: true, address: true },
+        });
+        if (!user) return null;
+        const name = [user.lastname, user.name].filter(Boolean).join(" ") || user.email.split("@")[0];
+        return { ...user, name, role: user.role || "user" };
+      },
     })
   );
 }
@@ -61,7 +80,8 @@ export const authOptions: any = {
   // Configure one or more authentication providers
   providers,
   callbacks: {
-    async signIn({ user, account }: { user: any; account: any }) {
+    async signIn({ user, account, profile }: { user: any; account: any; profile?: { email_verified?: boolean } }) {
+      if (account?.provider === "google" && profile?.email_verified !== true) return false;
       if (account?.provider === "credentials") {
         return true;
       }
@@ -79,6 +99,9 @@ export const authOptions: any = {
             },
           });
 
+          if (existingUser && account.provider === "google") {
+            return await confirmExistingGoogle(existingUser.id, normalizedEmail);
+          }
           if (!existingUser) {
             // Create new user for OAuth providers
             await prisma.user.create({
@@ -168,5 +191,5 @@ export const authOptions: any = {
     maxAge: 15 * 60, // 15 minutes in seconds
   },
   secret: process.env.NEXTAUTH_SECRET,
-  debug: process.env.NODE_ENV === "development",
+  debug: false,
 };

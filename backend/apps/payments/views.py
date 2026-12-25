@@ -1,5 +1,6 @@
 """Owner-checked payment endpoints."""
 
+from django.conf import settings
 from django.db import transaction
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.request import Request
@@ -10,6 +11,19 @@ from apps.core.permissions import OptionalAuth
 from apps.orders.queries import authorized, fields, find, select
 
 from .providers import SepayProvider
+
+
+class Availability(APIView):
+    permission_classes = [OptionalAuth]
+
+    def get(self, request: Request) -> Response:
+        return Response(
+            {
+                "available": SepayProvider.configured(),
+                "sandbox": settings.SEPAY_ENV == "sandbox",
+            },
+            headers={"Cache-Control": "no-store"},
+        )
 
 
 class CheckoutSession(APIView):
@@ -40,9 +54,14 @@ class CheckoutSession(APIView):
                     "message": "Đơn hàng đã được thanh toán thành công trước đó.",
                 }
             )
-        if order.status == "CANCELLED" or order.payment_method not in (
-            "SEPAY",
-            "SEPAY_QR",
+        if (
+            order.status == "CANCELLED"
+            or order.payment_status != "PENDING"
+            or order.payment_method
+            not in (
+                "SEPAY",
+                "SEPAY_QR",
+            )
         ):
             raise ValidationError("Đơn hàng không thể thanh toán qua SePay.")
         result = SepayProvider().checkout(order)
@@ -56,9 +75,17 @@ class CheckoutSession(APIView):
 class PaymentStatus(APIView):
     permission_classes = [OptionalAuth]
 
+    def post(self, request: Request, orderCode: str) -> Response:
+        return self._status(request, orderCode, request.data)
+
     def get(self, request: Request, orderCode: str) -> Response:
+        return self._status(request, orderCode, request.query_params)
+
+    def _status(self, request: Request, orderCode: str, contact: dict) -> Response:
         order = find(orderCode)
-        if not authorized(order, request.user, request.query_params):
+        if not isinstance(contact, dict) or not authorized(
+            order, request.user, contact
+        ):
             raise PermissionDenied()
         return Response(
             select(

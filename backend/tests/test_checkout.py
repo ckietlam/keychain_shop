@@ -97,6 +97,55 @@ def test_rollback(cart):
     )
 
 
+@pytest.mark.parametrize("action", ["cod", "cancel"])
+def test_owner_changes_pending_qr(cart, settings, action, mailoutbox):
+    from rest_framework.test import APIClient
+
+    from apps.accounts.models import User
+    from apps.notifications.worker import OutboxWorker
+    from apps.payments.ipn import PaymentService
+
+    variant, body = cart
+    body["paymentMethod"] = "SEPAY"
+    owner = User.objects.create(email=body["email"])
+    other = User.objects.create(email="other@example.invalid")
+    settings.INTERNAL_API_SECRET = "internal-only-test02"
+    settings.SEPAY_ENV = "sandbox"
+    settings.SEPAY_MERCHANT_ID = "TEST02"
+    settings.SEPAY_SECRET_KEY = ""
+    api = APIClient()
+    headers = {"HTTP_X_INTERNAL_SECRET": settings.INTERNAL_API_SECRET}
+    api.credentials(**headers, HTTP_X_USER_ID=owner.id, HTTP_IDEMPOTENCY_KEY="owner")
+    assert api.post("/api/orders", body, format="json").status_code == 503
+    variant.refresh_from_db()
+    assert variant.stock == 1 and not Order.objects.exists()
+    settings.SEPAY_SECRET_KEY = "checkout-test-only"
+    created = api.post("/api/orders", body, format="json")
+    assert created.status_code == 201 and created.data["checkoutSession"]
+    code = created.data["orderCode"]
+    url = f"/api/orders/{code}/customer-action"
+    api.credentials(**headers, HTTP_X_USER_ID=other.id)
+    assert api.post(url, {"action": action}, format="json").status_code == 404
+    api.credentials(**headers, HTTP_X_USER_ID=owner.id, HTTP_IDEMPOTENCY_KEY="owner")
+    assert api.post(url, {"action": action}, format="json").status_code == 200
+    assert api.post(url, {"action": action}, format="json").status_code == 400
+    replay = api.post("/api/orders", body, format="json")
+    assert replay.status_code == 201 and replay.data["checkoutSession"] is None
+    variant.refresh_from_db()
+    assert variant.stock == int(action == "cancel")
+    OutboxWorker().process()
+    assert Message.objects.get(type="PAYMENT_INSTRUCTIONS").status == "SKIPPED"
+    assert len(mailoutbox) == 2
+    late = {"orderCode": code, "status": "CAPTURED", "amount": created.data["total"]}
+    assert PaymentService.apply(late)[0] == 200
+    order = Order.objects.get()
+    if action == "cancel":
+        assert (order.status, order.payment_status) == ("CANCELLED", "REFUND_PENDING")
+    else:
+        assert (order.payment_method, order.payment_status) == ("SEPAY", "PAID")
+        assert order.payments.get(provider="COD").status == "CANCELLED"
+
+
 def test_checkout_http(cart, settings):
     from rest_framework.test import APIClient
 

@@ -39,6 +39,7 @@ const BuyNowSingleProductBtn = ({
 
     if (sessionStatus !== "authenticated") {
       toast.success("Đã thêm sản phẩm vào giỏ! Vui lòng đăng nhập để thanh toán.");
+      sessionStorage.setItem("guestCheckout", String(Date.now()));
       router.push("/login?returnUrl=/checkout");
     } else {
       toast.success("Đã thêm sản phẩm vào giỏ hàng");

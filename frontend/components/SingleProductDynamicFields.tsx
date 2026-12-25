@@ -229,6 +229,7 @@ const SingleProductDynamicFields: React.FC<Props> = ({
     if (isBuyNow) {
       if (sessionStatus !== "authenticated") {
         toast.success("Đã thêm vào giỏ! Vui lòng đăng nhập để tiến hành thanh toán.");
+        sessionStorage.setItem("guestCheckout", String(Date.now()));
         router.push("/login?returnUrl=/checkout");
       } else {
         router.push("/checkout");

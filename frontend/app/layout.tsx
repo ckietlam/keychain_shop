@@ -1,6 +1,8 @@
+import type { ComponentProps } from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { authOptions } from "@/utils/authOptions";
 import { getServerSession } from "next-auth/next";
 import 'svgmap/dist/svgMap.min.css';
 import SessionProvider from "@/utils/SessionProvider";
@@ -21,7 +23,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const session = await getServerSession();
+  const session = await getServerSession(authOptions) as ComponentProps<typeof SessionProvider>["session"];
   return (
     <html lang="vi" data-theme="light">
       <body className={`${inter.className} min-h-screen flex flex-col bg-[#FAF9F6] text-[#18181B]`}>

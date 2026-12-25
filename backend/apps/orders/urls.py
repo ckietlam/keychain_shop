@@ -15,6 +15,7 @@ urlpatterns = [
     path("orders", views.Checkout.as_view()),
     path("orders/my-orders", views.MyOrders.as_view()),
     path("orders/lookup", views.Lookup.as_view()),
+    path("orders/<str:id>/customer-action", views.CustomerAction.as_view()),
     path("orders/<str:id>", views.OrderDetail.as_view()),
     path("order-product", views.OrderProducts.as_view()),
     path("order-product/<str:id>", views.OrderProductDetail.as_view()),

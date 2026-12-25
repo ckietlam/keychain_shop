@@ -12,7 +12,7 @@ TEMPLATES = {
     ),
     "PAYMENT_INSTRUCTIONS": (
         "Hướng dẫn thanh toán đơn hàng #{}",
-        "Mở chi tiết đơn hàng và chọn thanh toán VietQR. Kiểm tra đúng mã đơn và số tiền trước khi chuyển khoản.",
+        "Nhập email hoặc số điện thoại đặt hàng để mở đơn, sau đó chọn thanh toán VietQR. Kiểm tra mã đơn và số tiền trước khi chuyển.",
     ),
     "PAYMENT_SUCCESS": (
         "Thanh toán thành công cho đơn hàng #{}",
@@ -21,6 +21,14 @@ TEMPLATES = {
     "ORDER_CONFIRMED": (
         "Đơn hàng #{} đã được xác nhận",
         "Craft3D sẽ chuẩn bị sản phẩm theo thông tin bạn đã chọn.",
+    ),
+    "ORDER_PROCESSING": (
+        "Đơn hàng #{} đang được in 3D",
+        "Xưởng đang in và hoàn thiện sản phẩm. Craft3D sẽ báo khi bàn giao cho đơn vị vận chuyển.",
+    ),
+    "ORDER_COD": (
+        "Đơn hàng #{} đã chuyển sang COD",
+        "Bạn sẽ thanh toán khi nhận hàng. Vui lòng bỏ qua hướng dẫn chuyển khoản trước đó.",
     ),
     "ORDER_SHIPPED": (
         "Đơn hàng #{} đang trên đường giao đến bạn",
@@ -46,7 +54,8 @@ def render(order, event: str) -> tuple[str, str]:
     subject = "[Craft3D] " + title.format(order.order_code)
     lines = format_html_join(
         "",
-        "<tr><td>{} {} {}</td><td>× {}</td><td>{}</td></tr>",
+        '<tr><td style="padding:8px 0">{} {} {}</td><td>× {}</td>'
+        '<td align="right" style="white-space:nowrap">{}</td></tr>',
         (
             (
                 line.product_title,
@@ -60,14 +69,33 @@ def render(order, event: str) -> tuple[str, str]:
     )
     query = urlencode({"code": order.order_code})
     url = f"{settings.FRONTEND_URL.rstrip('/')}/order-lookup?{query}"
+    label = (
+        "Xác minh đơn để thanh toán VietQR"
+        if event == "PAYMENT_INSTRUCTIONS"
+        else "Xem đơn hàng"
+    )
     html = format_html(
-        '<div lang="vi" style="max-width:600px;margin:auto;font-family:Arial;color:#24343b"><h2>{}</h2><p>Chào {},</p><p>{}</p><table style="width:100%">{}</table><p>Phí giao hàng: {}</p><p><strong>Tổng cộng: {}</strong></p><a href="{}">Xem đơn hàng</a></div>',
-        subject,
+        '<div lang="vi" style="max-width:600px;margin:auto;font:15px/1.6 Arial;color:#1e2229;'
+        'border:1px solid #e7e5e4;border-radius:16px;overflow:hidden">'
+        '<div style="background:#1e2229;color:white;text-align:center;padding:20px;font-size:23px">'
+        '<strong>CRAFT<span style="color:#fa896c">3D</span></strong></div>'
+        '<div style="padding:24px"><h2 style="font-size:19px">{}</h2>'
+        '<p>Chào {},</p><p>{}</p><table style="width:100%;font-size:14px">{}</table>'
+        '<p>Phí giao hàng: {}</p><div style="padding:16px;background:#fdf2ee;'
+        'border-radius:12px;text-align:center">Tổng giá trị đơn hàng<br>'
+        '<strong style="color:#b6482d;font-size:22px">{}</strong></div>'
+        '<p style="text-align:center;margin:24px 0"><a href="{}" style="display:inline-block;'
+        "background:#305fe4;color:#fff;text-decoration:none;padding:12px 18px;"
+        'border-radius:10px;font-weight:bold">{}</a></p>'
+        '<p style="font-size:13px;color:#52525b">Khi tra cứu, hãy dùng email hoặc số điện thoại '
+        "đã đặt hàng. Bạn chỉ cần thanh toán một lần.</p></div></div>",
+        title.format(order.order_code),
         order.full_name or order.name,
         description,
         lines,
         vnd(order.shipping_fee),
         vnd(order.total),
         url,
+        label,
     )
     return subject, str(html)

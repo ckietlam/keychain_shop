@@ -19,6 +19,7 @@ export const CartModule = () => {
   const handleProceedToCheckout = () => {
     if (sessionStatus !== "authenticated") {
       toast.success("Vui lòng đăng nhập để tiến hành đặt hàng");
+      sessionStorage.setItem("guestCheckout", String(Date.now()));
       router.push("/login?returnUrl=/checkout");
     } else {
       router.push("/checkout");

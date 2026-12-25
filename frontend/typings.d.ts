@@ -118,14 +118,3 @@ declare module "next-auth" {
     address?: string | null;
   }
 }
-
-declare module "next-auth/jwt" {
-  interface JWT {
-    id?: string;
-    role?: string;
-    name?: string | null;
-    lastname?: string | null;
-    phone?: string | null;
-    address?: string | null;
-  }
-}

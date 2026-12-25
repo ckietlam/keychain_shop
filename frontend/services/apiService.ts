@@ -73,6 +73,15 @@ export interface SepayCheckoutSession {
 }
 
 export const orderService = {
+  async mine(code: string): Promise<CustomerOrder> {
+    return handleResponse(await apiClient.get('/api/customer/orders/' + encodeURIComponent(code), { cache: "no-store" }));
+  },
+
+  async change(code: string, action: "cod" | "cancel"): Promise<CustomerOrder> {
+    const url = '/api/customer/orders/' + encodeURIComponent(code) + '/customer-action';
+    return handleResponse(await apiClient.post(url, { action }));
+  },
+
   async create(orderData: CreateOrderInput, idempotencyKey?: string): Promise<{
     id: string;
     orderCode: string;
@@ -119,8 +128,12 @@ export const orderService = {
 };
 
 export const paymentService = {
+  async availability(): Promise<{ available: boolean; sandbox: boolean }> {
+    return handleResponse(await apiClient.get("/api/payments/sepay/availability", { cache: "no-store" }));
+  },
+
   async createSepayCheckoutSession(orderCode: string, email?: string, phone?: string): Promise<SepayCheckoutSession> {
-    const res = await apiClient.post("/api/payments/sepay/checkout-session", {
+    const res = await apiClient.post("/api/customer/payments/sepay/checkout-session", {
       orderCode,
       email: email || undefined,
       phone: phone || undefined,
@@ -128,7 +141,7 @@ export const paymentService = {
     return handleResponse<SepayCheckoutSession>(res);
   },
 
-  async getSepayStatus(orderCode: string): Promise<{
+  async getSepayStatus(orderCode: string, email?: string): Promise<{
     id: string;
     orderCode: string;
     total: number;
@@ -137,9 +150,7 @@ export const paymentService = {
     paymentMethod: string;
     updatedAt: string;
   }> {
-    const res = await apiClient.get(`/api/payments/sepay/status/${encodeURIComponent(orderCode)}`, {
-      cache: "no-store",
-    });
+    const res = await apiClient.post("/api/customer/payments/sepay/status/" + encodeURIComponent(orderCode), { email });
     return handleResponse(res);
   },
 };

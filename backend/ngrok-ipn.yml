@@ -1,0 +1,13 @@
+# Forward only SePay's payment notification to the local Django server.
+on_http_request:
+  - expressions:
+      - "req.method != 'POST' || req.url.path != '/api/payments/sepay/ipn'"
+    actions:
+      - type: deny
+        config:
+          status_code: 404
+  - actions:
+      - type: add-headers
+        config:
+          headers:
+            host: localhost

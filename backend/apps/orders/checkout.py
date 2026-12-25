@@ -14,7 +14,7 @@ from apps.core.authentication import Principal
 from apps.core.models import Operation
 from apps.notifications.models import Message
 from apps.notifications.outbox import EmailOutboxService
-from apps.payments.providers import checkout_session
+from apps.payments.providers import SepayProvider, SepayUnavailable, checkout_session
 
 from .models import Order, OrderItem, Payment
 from .pricing import create_order, snapshot
@@ -135,6 +135,26 @@ class OrderService:
             if op.payload_hash != fingerprint:
                 return 422, {"error": "Idempotency key payload mismatch"}, False
             if op.status == "COMPLETED":
+                # Never reopen a cached payment form after payment, cancellation or a switch to COD.
+                if op.data.get("checkoutSession"):
+                    current = Order.objects.select_for_update().get(pk=op.order_id)
+                    if (
+                        current.status == "CANCELLED"
+                        or current.payment_method == "COD"
+                        or current.payment_status != "PENDING"
+                        or not SepayProvider.configured()
+                    ):
+                        return (
+                            op.status_code,
+                            {
+                                **op.data,
+                                "status": current.status,
+                                "paymentMethod": current.payment_method,
+                                "paymentStatus": current.payment_status,
+                                "checkoutSession": None,
+                            },
+                            True,
+                        )
                 return op.status_code, op.data, True
             if (
                 op.status == "PROCESSING"
@@ -142,6 +162,8 @@ class OrderService:
                 and op.locked_at > instant - timedelta(seconds=30)
             ):
                 return 409, {"error": "Order processing in progress"}, False
+        if data["paymentMethod"] != "COD" and not SepayProvider.configured():
+            raise SepayUnavailable()
         lines = StockService.reserve(data["items"], actor)
         order = create_order(data, lines, actor)
         for line in lines:

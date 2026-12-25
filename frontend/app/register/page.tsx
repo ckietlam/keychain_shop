@@ -1,5 +1,6 @@
 "use client";
 
+import GoogleAccess from "@/components/GoogleAccess";
 import { CustomButton, SectionTitle } from "@/components";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -438,6 +439,7 @@ const RegisterPage = () => {
               />
             </div>
           </form>
+          <GoogleAccess register callbackUrl={safeReturnUrl} />
 
           <div className="mt-8 pt-5 border-t border-gray-100 text-center text-xs text-gray-500">
             Đã có tài khoản?{" "}

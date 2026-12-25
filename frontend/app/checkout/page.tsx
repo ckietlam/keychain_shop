@@ -33,6 +33,12 @@ export default function CheckoutPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [paymentMethod, setPaymentMethod] = useState<"COD" | "SEPAY">("COD");
 
+  const [gateway, setGateway] = useState<{ available: boolean; sandbox: boolean } | null>(null);
+  useEffect(() => {
+    paymentService.availability().then(setGateway)
+      .catch(() => setGateway({ available: false, sandbox: false }));
+  }, []);
+
   // Authentication route guard: Visitors must be logged in to access checkout
   useEffect(() => {
     if (sessionStatus === "unauthenticated") {
@@ -183,36 +189,17 @@ export default function CheckoutPage() {
         })),
       };
 
-      console.log(`Submitting ${paymentMethod} order with Idempotency Key:`, idempotencyKey);
       const result = await orderService.create(orderPayload, idempotencyKey);
 
-      console.log("Order created successfully:", result);
       toast.success(`Đặt hàng thành công! Mã đơn: ${result.orderCode}`);
 
       // Xóa giỏ hàng sau khi backend xác nhận tạo đơn thành công
       clearCart();
 
-      // Lưu email xác thực vào sessionStorage để trang xác nhận đọc mà không cần lộ trên URL (Audit 3)
-      if (typeof window !== "undefined") {
-        sessionStorage.setItem("last_order_email", form.email.trim());
-      }
-
-      // Xử lý chuyển hướng nếu chọn thanh toán VietQR qua SePay
-      if (paymentMethod === "SEPAY") {
-        let session = result.checkoutSession;
-        if (!session) {
-          try {
-            session = await paymentService.createSepayCheckoutSession(result.orderCode, form.email.trim(), form.phone.trim());
-          } catch (sessionErr) {
-            console.warn("Failed to get SePay checkout session, falling back to confirmation page:", sessionErr);
-          }
-        }
-
-        if (session && session.checkoutUrl && session.fields) {
-          toast.loading("Đang chuyển hướng sang Cổng thanh toán SePay...");
-          submitSepayForm(session.checkoutUrl, session.fields);
-          return;
-        }
+      if (paymentMethod === "SEPAY" && result.checkoutSession?.checkoutUrl) {
+        toast.loading("Đang chuyển hướng sang SePay…", { duration: 4000 });
+        submitSepayForm(result.checkoutSession.checkoutUrl, result.checkoutSession.fields);
+        return;
       }
 
       // Điều hướng sang trang xác nhận đơn hàng (COD hoặc SePay fallback)
@@ -328,6 +315,9 @@ export default function CheckoutPage() {
                   }`}
               />
               {errors.email && <p className="text-xs text-rose-500 mt-1">{errors.email}</p>}
+              <p className="mt-1.5 text-xs text-gray-500">
+                Craft3D sẽ gửi cập nhật đến địa chỉ này. Nếu chưa thấy thư, hãy kiểm tra mục Thư rác.
+              </p>
             </div>
 
             {/* Tỉnh / Huyện / Xã */}
@@ -403,22 +393,22 @@ export default function CheckoutPage() {
 
               <div className="space-y-3">
                 {/* Lựa chọn 1: COD */}
-                <div
+                <button type="button" aria-pressed={paymentMethod === "COD"}
                   onClick={() => setPaymentMethod("COD")}
-                  className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${paymentMethod === "COD"
+                  className={`w-full text-left p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${paymentMethod === "COD"
                       ? "border-[#E06D53] bg-[#FDF2EE]/60 shadow-sm"
                       : "border-gray-200 hover:border-gray-300 bg-white"
                     }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${paymentMethod === "COD" ? "border-[#E06D53] bg-[#E06D53]" : "border-gray-300 bg-white"
+                      className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${paymentMethod === "COD" ? "border-[#E06D53] bg-[#E06D53]" : "border-gray-300 bg-white"
                         }`}
                     >
                       {paymentMethod === "COD" && <div className="w-2 h-2 rounded-full bg-white" />}
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-bold text-sm text-gray-900">Thanh toán khi nhận hàng (COD)</span>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-600">
                           Phổ biến
@@ -430,37 +420,38 @@ export default function CheckoutPage() {
                     </div>
                   </div>
                   <FaTruck className={`text-xl ${paymentMethod === "COD" ? "text-[#E06D53]" : "text-gray-400"}`} />
-                </div>
+                </button>
 
                 {/* Lựa chọn 2: VietQR qua Cổng SePay */}
-                <div
-                  onClick={() => setPaymentMethod("SEPAY")}
-                  className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex items-center justify-between ${paymentMethod === "SEPAY"
+                <button type="button" aria-pressed={paymentMethod === "SEPAY"}
+                  disabled={!gateway?.available}
+                  onClick={() => gateway?.available && setPaymentMethod("SEPAY")}
+                  className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center justify-between ${gateway?.available ? "cursor-pointer" : "cursor-not-allowed opacity-75"} ${paymentMethod === "SEPAY"
                       ? "border-blue-600 bg-blue-50/60 shadow-sm"
                       : "border-gray-200 hover:border-gray-300 bg-white"
                     }`}
                 >
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${paymentMethod === "SEPAY" ? "border-blue-600 bg-blue-600" : "border-gray-300 bg-white"
+                      className={`shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${paymentMethod === "SEPAY" ? "border-blue-600 bg-blue-600" : "border-gray-300 bg-white"
                         }`}
                     >
                       {paymentMethod === "SEPAY" && <div className="w-2 h-2 rounded-full bg-white" />}
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-bold text-sm text-gray-900">Chuyển khoản VietQR (Cổng SePay Sandbox)</span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-bold text-sm text-gray-900">Chuyển khoản VietQR qua SePay</span>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700">
-                          Tự động 24/7
+                          {!gateway ? "Đang kiểm tra" : !gateway.available ? "Tạm ngừng" : gateway.sandbox ? "Thử nghiệm" : "VietQR"}
                         </span>
                       </div>
                       <span className="text-xs text-gray-500 block mt-0.5">
-                        Quét mã VietQR bằng mọi App ngân hàng / MoMo / ZaloPay. Xác nhận tức thì, xưởng ưu tiên sản xuất trước.
+                        {gateway?.available ? "Quét mã trên cổng SePay và kiểm tra số tiền trước khi chuyển." : "Bạn có thể chọn thanh toán khi nhận hàng (COD)."}
                       </span>
                     </div>
                   </div>
                   <FaQrcode className={`text-xl ${paymentMethod === "SEPAY" ? "text-blue-600" : "text-gray-400"}`} />
-                </div>
+                </button>
               </div>
             </div>
           </div>

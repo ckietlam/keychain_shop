@@ -13,6 +13,7 @@ from apps.core.permissions import IsAdminKey, IsInternalUser, OptionalAuth
 
 from .administration import listing, transition
 from .checkout import OrderService, StockService
+from .customer import change_order
 from .line_edits import edit, editable, recalculate
 from .models import Order, OrderItem
 from .queries import authorized, fields, find, orders, render, select
@@ -59,6 +60,15 @@ class MyOrders(APIView):
                 ]
             }
         )
+
+
+class CustomerAction(APIView):
+    permission_classes = [IsInternalUser]
+
+    def post(self, request: Request, id: str) -> Response:
+        action = request.data.get("action") if isinstance(request.data, dict) else None
+        order = change_order(id, request.user.id, action)
+        return Response(render(order))
 
 
 class Lookup(APIView):

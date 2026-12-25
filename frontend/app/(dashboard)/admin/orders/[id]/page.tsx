@@ -91,7 +91,9 @@ interface OrderDetail {
     changedBy?: string;
     createdAt: string;
   }[];
+  emailMode?: "preview" | "smtp";
   emailLogs?: {
+    htmlContent?: string;
     id: string;
     eventType: string;
     recipient: string;
@@ -521,7 +523,9 @@ const AdminSingleOrder = () => {
                     Lịch Sử Gửi Email Thông Báo ({order.emailLogs?.length || 0})
                   </h3>
                   <p className="text-xs text-gray-400">
-                    Hàng đợi Outbox bền bỉ - Tự động ghi nhận và chống spam trùng lặp
+                    {order.emailMode === "preview"
+                      ? "Chế độ xem trước. Thư được lưu tại đây và chưa gửi đến hộp thư."
+                      : "Django cần chạy processoutbox để gửi thư. Tải lại trang để xem kết quả. Nếu thư vẫn ở trạng thái Chờ gửi, hãy kiểm tra tiến trình này trước khi gửi lại."}
                   </p>
                 </div>
 
@@ -532,9 +536,11 @@ const AdminSingleOrder = () => {
                     className="px-2.5 py-1.5 text-xs bg-[#FAF9F6] border border-gray-200 rounded-xl text-[#1E2229] font-medium"
                   >
                     <option value="ORDER_CONFIRMATION">Xác nhận đơn hàng</option>
-                    <option value="PAYMENT_INSTRUCTIONS">Hướng dẫn VietQR SePay</option>
+                    {isSepay && !isPaid && order.status !== "CANCELLED" &&
+                      <option value="PAYMENT_INSTRUCTIONS">Hướng dẫn VietQR SePay</option>}
                     <option value="PAYMENT_SUCCESS">Thanh toán thành công</option>
                     <option value="ORDER_CONFIRMED">Đã xác nhận đơn</option>
+                    <option value="ORDER_PROCESSING">Đang in 3D</option>
                     <option value="ORDER_SHIPPED">Đang giao hàng</option>
                     <option value="ORDER_DELIVERED">Đã giao thành công</option>
                     <option value="ORDER_CANCELLED">Thông báo hủy đơn</option>
@@ -545,7 +551,7 @@ const AdminSingleOrder = () => {
                     disabled={resendLoading}
                     className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#1E2229] text-white text-xs font-semibold hover:bg-[#E06D53] transition-colors shadow-xs disabled:opacity-50"
                   >
-                    <FaPaperPlane className="text-[10px]" /> Gửi email
+                    <FaPaperPlane className="text-[10px]" /> Xếp hàng gửi
                   </button>
                 </div>
               </div>
@@ -557,21 +563,28 @@ const AdminSingleOrder = () => {
                       key={log.id}
                       className="p-3 rounded-2xl border border-gray-100 bg-[#FAF9F6] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                     >
-                      <div className="space-y-0.5">
-                        <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1 space-y-0.5">
+                        <div className="flex flex-wrap items-center gap-2">
                           <span className="font-bold text-[#1E2229]">{log.eventType}</span>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             log.status === "SENT" ? "bg-emerald-100 text-emerald-800" :
                             log.status === "PENDING" ? "bg-amber-100 text-amber-800" :
                             "bg-rose-100 text-rose-800"
                           }`}>
-                            {log.status}
+                            {({ PENDING: "Chờ gửi", PROCESSING: "Đang gửi", SENT: "Đã gửi", FAILED: "Sẽ thử lại", EXHAUSTED: "Gửi thất bại", SKIPPED: "Đã bỏ qua" } as Record<string, string>)[log.status] || log.status}
                           </span>
                         </div>
                         <div className="text-gray-400 text-[11px]">
                           Tới: {log.recipient} • Thời gian: {new Date(log.createdAt).toLocaleString("vi-VN")}
                           {log.retryCount > 0 && ` • Số lần thử: ${log.retryCount}`}
                         </div>
+                        {log.htmlContent && (
+                          <details className="mt-2">
+                            <summary className="cursor-pointer font-semibold text-blue-700">Xem trước thư</summary>
+                            <iframe sandbox="" title="Nội dung thư" srcDoc={log.htmlContent}
+                              className="mt-2 h-96 w-full rounded-xl border bg-white" />
+                          </details>
+                        )}
                         {log.lastError && (
                           <div className="text-[11px] text-rose-600 font-mono">
                             Lỗi: {log.lastError}
@@ -681,7 +694,7 @@ const AdminSingleOrder = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-gray-400">Trạng thái:</span>
-                  <span className="font-bold text-[#1E2229]">{order.paymentStatus}</span>
+                  <span className="font-bold text-[#1E2229]">{order.paymentStatus === "REFUND_PENDING" ? "Cần đối soát hoàn tiền" : order.status === "CANCELLED" ? "Đã hủy" : order.paymentStatus}</span>
                 </div>
 
                 {order.payments && order.payments.length > 0 && (

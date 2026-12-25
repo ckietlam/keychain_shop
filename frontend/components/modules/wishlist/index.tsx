@@ -2,59 +2,12 @@
 
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import WishItem from "@/components/WishItem";
-import apiClient from "@/lib/api";
 import { nanoid } from "nanoid";
-import { useSession } from "next-auth/react";
-import { useEffect } from "react";
 import Link from "next/link";
 import { FaHeart, FaCube } from "react-icons/fa6";
 
 export const WishlistModule = () => {
-  const { data: session } = useSession();
-  const { wishlist, setWishlist } = useWishlistStore();
-
-  const getWishlistByUserId = async (id: string) => {
-    try {
-      const response = await apiClient.get(`/api/wishlist/${id}`, {
-        cache: "no-store",
-      });
-      const data = await response.json();
-      const productArray: any[] = [];
-      data?.forEach((item: any) => {
-        productArray.push({
-          id: item?.product?.id,
-          title: item?.product?.title,
-          price: item?.product?.price,
-          image: item?.product?.mainImage,
-          slug: item?.product?.slug,
-          stockAvailabillity: item?.product?.inStock,
-        });
-      });
-      setWishlist(productArray);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const getUserByEmail = async () => {
-    if (session?.user?.email) {
-      try {
-        const response = await apiClient.get(`/api/users/email/${session.user.email}`, {
-          cache: "no-store",
-        });
-        const data = await response.json();
-        if (data?.id) {
-          getWishlistByUserId(data.id);
-        }
-      } catch (err) {
-        console.error(err);
-      }
-    }
-  };
-
-  useEffect(() => {
-    getUserByEmail();
-  }, [session?.user?.email, wishlist.length]);
+  const { wishlist } = useWishlistStore();
 
   return (
     <div className="bg-white rounded-3xl border border-[#E7E5E4] p-6 sm:p-8 shadow-sm">

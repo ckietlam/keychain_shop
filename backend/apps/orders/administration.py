@@ -3,6 +3,7 @@
 from datetime import date, timedelta
 from math import ceil
 
+from django.conf import settings
 from django.db import transaction
 from django.db.models import Q, QuerySet, Sum
 from django.shortcuts import get_object_or_404
@@ -17,6 +18,7 @@ from apps.catalog.queries import number
 from apps.core.permissions import IsAdminKey
 from apps.notifications.models import Message
 from apps.notifications.outbox import EmailOutboxService
+from apps.notifications.templates import TEMPLATES
 
 from .checkout import StockService
 from .models import Order
@@ -32,15 +34,7 @@ NEXT = {
     "DELIVERED": set(),
     "CANCELLED": set(),
 }
-EVENTS = {
-    "ORDER_CONFIRMATION",
-    "PAYMENT_INSTRUCTIONS",
-    "PAYMENT_SUCCESS",
-    "ORDER_CONFIRMED",
-    "ORDER_SHIPPED",
-    "ORDER_DELIVERED",
-    "ORDER_CANCELLED",
-}
+EVENTS = frozenset(TEMPLATES)
 
 
 def dated(params: dict) -> QuerySet:
@@ -129,6 +123,7 @@ def transition(uid: str, data: dict, actor: str) -> Order:
         )
         if status == "CANCELLED":
             StockService.restore(order)
+            order.payments.filter(status="PENDING").update(status="CANCELLED")
             if order.payment_status == "PAID":
                 order.payment_status = "REFUND_PENDING"
                 note += " [HOÀN TIỀN THỦ CÔNG]"
@@ -228,7 +223,15 @@ class Detail(Staff):
                     "textContent": (m.metadata or {}).get("textContent"),
                 }
             )
-        return Response({**render(order, "admin"), "emailLogs": logs})
+        return Response(
+            {
+                **render(order, "admin"),
+                "emailLogs": logs,
+                "emailMode": "preview"
+                if "locmem" in settings.EMAIL_BACKEND
+                else "smtp",
+            }
+        )
 
 
 class Status(Staff):
@@ -283,6 +286,14 @@ class Resend(Staff):
             ).type
         if not isinstance(event, str) or event.upper() not in EVENTS:
             raise ValidationError("Invalid eventType")
+        if event.upper() == "PAYMENT_INSTRUCTIONS" and (
+            order.payment_method == "COD"
+            or order.payment_status != "PENDING"
+            or order.status == "CANCELLED"
+        ):
+            raise ValidationError("Đơn này không còn chờ chuyển khoản.")
+        if event.upper() == "ORDER_COD" and order.payment_method != "COD":
+            raise ValidationError("Đơn này không dùng COD.")
         mail = EmailOutboxService.enqueue(order, event.upper(), new_id())
         history(
             order, request.user.email or "ADMIN", f"Gửi lại email {event}", order.status

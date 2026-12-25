@@ -1,4 +1,5 @@
-import { create } from "zustand";
+import { createStore, useStore } from "zustand";
+import { createContext, useContext } from "react";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { CartItem, generateCartItemId } from "@/types/cart";
 
@@ -48,7 +49,7 @@ export type Actions = {
   getEstimatedSubtotal: () => number;
 };
 
-export const useProductStore = create<State & Actions>()(
+export const createCart = (userId?: string) => createStore<State & Actions>()(
   persist(
     (set, get) => ({
       products: [],
@@ -277,7 +278,9 @@ export const useProductStore = create<State & Actions>()(
       },
     }),
     {
-      name: "keychain-cart-storage", // localStorage key
+      // The previous global cart has no verifiable owner. Never adopt it.
+      name: userId ? "craft3d:cart:user:" + userId : "craft3d:cart:guest",
+      skipHydration: true,
       storage: createJSONStorage(() => localStorage),
       // Fallback migration handler if storage had legacy items
       migrate: (persistedState: any) => {
@@ -302,3 +305,11 @@ export const useProductStore = create<State & Actions>()(
     }
   )
 );
+
+export const CartContext = createContext<ReturnType<typeof createCart> | null>(null);
+
+export function useProductStore() {
+  const store = useContext(CartContext);
+  if (!store) throw new Error("Missing cart provider");
+  return useStore(store);
+}

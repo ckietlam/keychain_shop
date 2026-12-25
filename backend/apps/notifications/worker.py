@@ -10,6 +10,7 @@ from django.utils.html import format_html, strip_tags
 from django.utils.timezone import now
 
 from apps.accounts.models import new_id
+from apps.orders.models import Order
 
 from .models import Message
 
@@ -19,7 +20,7 @@ log = logging.getLogger("craft3d.mail")
 class OutboxWorker:
     @staticmethod
     @transaction.atomic
-    def claim(instant: datetime) -> Message | None:
+    def claim(instant: datetime, *, since: datetime | None = None) -> Message | None:
         """Each worker holds one message at a time, never a lock during SMTP."""
         ready = (
             Q(status="PENDING")
@@ -35,12 +36,12 @@ class OutboxWorker:
                 updated_at__lte=instant - timedelta(minutes=5),
             )
         )
-        row = (
-            Message.objects.select_for_update(skip_locked=True)
-            .filter(ready, channel="email", retry_count__lt=F("max_retries"))
-            .order_by("created_at")
-            .first()
+        queue = Message.objects.select_for_update(skip_locked=True).filter(
+            ready, channel="email", retry_count__lt=F("max_retries")
         )
+        if since is not None:
+            queue = queue.filter(created_at__gte=since)
+        row = queue.order_by("created_at", "id").first()
         if not row:
             return None
         row.status = "PROCESSING"
@@ -58,6 +59,19 @@ class OutboxWorker:
         )
         if not row.lease or not current.exists():
             return False
+        if row.type in ("PAYMENT_INSTRUCTIONS", "ORDER_COD"):
+            methods = ("COD",) if row.type == "ORDER_COD" else ("SEPAY", "SEPAY_QR")
+            if (
+                not Order.objects.filter(
+                    pk=row.order_id,
+                    payment_status="PENDING",
+                    payment_method__in=methods,
+                )
+                .exclude(status="CANCELLED")
+                .exists()
+            ):
+                current.update(status="SKIPPED", lease=None, updated_at=now())
+                return False
         try:
             html = row.message
             meta = row.metadata or {}
@@ -99,10 +113,10 @@ class OutboxWorker:
             )
         )
 
-    def process(self, limit: int = 20) -> int:
+    def process(self, limit: int = 20, *, since: datetime | None = None) -> int:
         sent = 0
         for _ in range(limit):
-            row = self.claim(now())
+            row = self.claim(now(), since=since)
             if not row:
                 break
             sent += int(self.dispatch(row))

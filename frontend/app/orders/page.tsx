@@ -1,4 +1,5 @@
 "use client";
+import OrderEmailHint from "@/components/OrderEmailHint";
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { CustomerOrder } from "@/types/order";
+import CustomerOrderActions from "@/components/CustomerOrderActions";
 import { formatVND } from "@/types/cart";
 import { SectionTitle } from "@/components";
 import {
@@ -34,6 +36,7 @@ const PAYMENT_STATUS_LABELS: Record<string, string> = {
   PAID: "Đã thanh toán",
   PENDING: "Chờ thanh toán",
   FAILED: "Thất bại",
+  REFUND_PENDING: "Chờ hoàn tiền",
   REFUNDED: "Đã hoàn tiền",
   UNVERIFIED: "Chưa xác minh",
 };
@@ -83,6 +86,7 @@ export default function MyOrdersPage() {
       <SectionTitle title="Đơn Hàng Của Tôi" path="Trang chủ / Đơn hàng của tôi" />
 
       <div className="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-6">
+        {orders.length > 0 && <OrderEmailHint />}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs sm:text-sm text-gray-600">
             Theo dõi toàn bộ đơn hàng bạn đã đặt tại Craft3D.
@@ -129,7 +133,7 @@ export default function MyOrdersPage() {
                 className: "bg-gray-100 text-gray-700 border-gray-200",
               };
               const isPendingSepay =
-                order.paymentMethod === "SEPAY" && order.paymentStatus !== "PAID" && order.status !== "CANCELLED";
+                ["SEPAY", "SEPAY_QR"].includes(order.paymentMethod) && order.paymentStatus === "PENDING" && order.status !== "CANCELLED";
 
               return (
                 <div
@@ -161,7 +165,7 @@ export default function MyOrdersPage() {
                             : "text-amber-700 font-semibold"
                         }
                       >
-                        {PAYMENT_STATUS_LABELS[order.paymentStatus] || order.paymentStatus}
+                        {order.status === "CANCELLED" && order.paymentStatus === "PENDING" ? "Đã hủy" : PAYMENT_STATUS_LABELS[order.paymentStatus] || order.paymentStatus}
                       </span>
                     </div>
                   </div>
@@ -250,7 +254,7 @@ export default function MyOrdersPage() {
                         </Link>
                       )}
                       <Link
-                        href={`/order-lookup?code=${encodeURIComponent(order.orderCode)}&contact=${encodeURIComponent(order.email)}`}
+                        href={`/order-lookup?code=${encodeURIComponent(order.orderCode)}&mine=1`}
                         className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#1E2229] text-white text-xs font-semibold hover:bg-[#2D323C] transition-colors"
                       >
                         <FaTruckFast className="text-[11px]" />
@@ -258,6 +262,9 @@ export default function MyOrdersPage() {
                       </Link>
                     </div>
                   </div>
+                  <CustomerOrderActions order={order} onChange={updated =>
+                    setOrders(list => list.map(item => item.id === updated.id ? updated : item))
+                  } />
                 </div>
               );
             })}

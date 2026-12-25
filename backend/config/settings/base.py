@@ -1,6 +1,7 @@
 """Shared settings for the JSON API."""
 
 import os
+from email.utils import formataddr
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -114,10 +115,19 @@ EMAIL_HOST = os.getenv("MAIL_HOST", "smtp.gmail.com")
 EMAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
 EMAIL_HOST_USER = os.getenv("MAIL_USERNAME", "")
 EMAIL_HOST_PASSWORD = os.getenv("MAIL_PASSWORD", "")
+if EMAIL_HOST == "smtp.gmail.com":
+    # Google displays app passwords in four groups for readability.
+    groups = EMAIL_HOST_PASSWORD.split()
+    if len(groups) == 4 and all(len(group) == 4 for group in groups):
+        EMAIL_HOST_PASSWORD = "".join(groups)
 EMAIL_USE_SSL = EMAIL_PORT == 465
 EMAIL_USE_TLS = not EMAIL_USE_SSL
 EMAIL_TIMEOUT = 10
-DEFAULT_FROM_EMAIL = os.getenv("MAIL_FROM_ADDRESS", "noreply@example.invalid")
+MAIL_FROM_ADDRESS = os.getenv("MAIL_FROM_ADDRESS", "noreply@example.invalid").strip()
+MAIL_FROM_NAME = os.getenv("MAIL_FROM_NAME", "").strip()
+DEFAULT_FROM_EMAIL = (
+    formataddr((MAIL_FROM_NAME, MAIL_FROM_ADDRESS)) if MAIL_FROM_NAME else MAIL_FROM_ADDRESS
+)
 JWT_SECRET = os.getenv("JWT_SECRET", "")
 REST_FRAMEWORK["DEFAULT_AUTHENTICATION_CLASSES"].append(
     "apps.accounts.tokens.JwtAuthentication"
@@ -132,6 +142,7 @@ AZURE_CONTAINERS = {
     "private": os.getenv("AZURE_STORAGE_CONTAINER_PRIVATE", ""),
 }
 DEFAULT_MERCHANT_ID = os.getenv("DEFAULT_MERCHANT_ID", "").strip()
+SEPAY_IPN_SECRET = os.getenv("SEPAY_IPN_SECRET", "")
 SEPAY_ENV = os.getenv("SEPAY_ENV", "sandbox")
 SEPAY_MERCHANT_ID = os.getenv("SEPAY_MERCHANT_ID", "")
 SEPAY_SECRET_KEY = os.getenv("SEPAY_SECRET_KEY", "")

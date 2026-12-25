@@ -2,10 +2,13 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
+import { sessionUserId } from "@/lib/sessionUser";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { orderService } from "@/services/apiService";
 import { CustomerOrder, OrderStatus } from "@/types/order";
+import CustomerOrderActions from "@/components/CustomerOrderActions";
 import { formatVND } from "@/types/cart";
 import { 
   FaMagnifyingGlass, 
@@ -43,6 +46,8 @@ function getStatusStepIndex(status: string): number {
 
 export default function OrderLookupPage() {
   const searchParams = useSearchParams();
+  const { data: session } = useSession();
+  const lookupScope = "lookup:" + (sessionUserId(session) || "guest") + ":";
   const initialCode = searchParams.get("code") || "";
   const initialContact = searchParams.get("contact") || searchParams.get("phone") || searchParams.get("email") || "";
 
@@ -90,7 +95,12 @@ export default function OrderLookupPage() {
   };
 
   useEffect(() => {
-    if (initialCode && initialContact) {
+    if (initialCode && searchParams.get("mine") === "1") {
+      setLoading(true);
+      orderService.mine(initialCode).then(setOrder)
+        .catch(() => setError("Vui lòng nhập thông tin liên hệ để tra cứu."))
+        .finally(() => setLoading(false));
+    } else if (initialCode && initialContact) {
       handleLookup(initialCode, initialContact);
     }
   }, []);
@@ -390,23 +400,27 @@ export default function OrderLookupPage() {
                         ? "bg-emerald-100 text-emerald-800"
                         : "bg-amber-100 text-amber-800"
                     }`}>
-                      {order.paymentStatus === "PAID"
+                      {order.paymentStatus === "REFUND_PENDING" ? "CHỜ HOÀN TIỀN"
+                        : isCancelled ? "ĐÃ HỦY"
+                        : order.paymentStatus === "PAID"
                         ? "ĐÃ THANH TOÁN"
                         : order.paymentMethod === "COD"
                         ? "CHƯA THANH TOÁN (THU TIỀN KHI GIAO)"
                         : "CHỜ CHUYỂN KHOẢN VIETQR"}
                     </dd>
                   </div>
-                  {(order.paymentMethod === "SEPAY" || order.paymentMethod === "SEPAY_QR") && order.paymentStatus !== "PAID" && (
+                  {(order.paymentMethod === "SEPAY" || order.paymentMethod === "SEPAY_QR") && !isCancelled && order.paymentStatus === "PENDING" && (
                     <div className="pt-2 border-t border-gray-100 text-right">
                       <Link
                         href={`/order-confirmation/${order.orderCode}`}
+                        onClick={() => sessionStorage.setItem(lookupScope + order.orderCode, order.email)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] transition-all"
                       >
                         Thanh toán ngay bằng VietQR &rarr;
                       </Link>
                     </div>
                   )}
+                  <div><CustomerOrderActions order={order} onChange={setOrder} /></div>
                   <div className="pt-2 border-t border-gray-100 space-y-1.5">
                     <div className="flex justify-between">
                       <dt className="text-gray-500">Tạm tính:</dt>

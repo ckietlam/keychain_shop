@@ -1,3 +1,4 @@
+import { sessionUserId } from "@/lib/sessionUser";
 import { useCallback, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useNotificationStore } from '@/app/_zustand/notificationStore';
@@ -30,23 +31,10 @@ export const useNotifications = () => {
     setUnreadCount
   } = useNotificationStore();
 
-  // Get current user ID
-  const getCurrentUserId = useCallback(async () => {
-    if (!session?.user?.email) return null;
-    
-    try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/email/${session.user.email}`);
-      const userData = await response.json();
-      return userData?.id || null;
-    } catch (error) {
-      console.error('Error fetching user ID:', error);
-      return null;
-    }
-  }, [session?.user?.email]);
+  const userId = sessionUserId(session);
 
   // Fetch notifications
   const fetchNotifications = useCallback(async (customFilters?: NotificationFilters) => {
-    const userId = await getCurrentUserId();
     if (!userId) return;
 
     setLoading(true);
@@ -61,11 +49,10 @@ export const useNotifications = () => {
       setError(errorMessage);
       toast.error(errorMessage);
     }
-  }, [filters, getCurrentUserId, setNotifications, setLoading, setError]);
+  }, [filters, userId, setNotifications, setLoading, setError]);
 
   // Fetch unread count only
   const fetchUnreadCount = useCallback(async () => {
-    const userId = await getCurrentUserId();
     if (!userId) return;
 
     try {
@@ -74,7 +61,7 @@ export const useNotifications = () => {
     } catch (error) {
       console.error('Error fetching unread count:', error);
     }
-  }, [getCurrentUserId, setUnreadCount]);
+  }, [userId, setUnreadCount]);
 
   // Mark single notification as read
   const markNotificationAsRead = useCallback(async (notificationId: string) => {
@@ -90,7 +77,6 @@ export const useNotifications = () => {
 
   // Mark multiple notifications as read
   const markSelectedAsRead = useCallback(async () => {
-    const userId = await getCurrentUserId();
     const idsToMarkRead = [...selectedIds]; // Create snapshot
     
     if (!userId || idsToMarkRead.length === 0) return;
@@ -112,11 +98,10 @@ export const useNotifications = () => {
       const errorMessage = error instanceof Error ? error.message : 'Failed to mark notifications as read';
       toast.error(errorMessage);
     }
-  }, [selectedIds, getCurrentUserId, markAsRead, clearSelection, fetchUnreadCount]);
+  }, [selectedIds, userId, markAsRead, clearSelection, fetchUnreadCount]);
 
   // Delete single notification
   const deleteNotificationById = useCallback(async (notificationId: string) => {
-    const userId = await getCurrentUserId();
     if (!userId) return;
 
     try {
@@ -127,11 +112,10 @@ export const useNotifications = () => {
       const errorMessage = error instanceof Error ? error.message : 'Failed to delete notification';
       toast.error(errorMessage);
     }
-  }, [getCurrentUserId, deleteNotification]);
+  }, [userId, deleteNotification]);
 
   // Delete selected notifications
   const deleteSelectedNotifications = useCallback(async () => {
-    const userId = await getCurrentUserId();
     const idsToDelete = [...selectedIds]; // Create snapshot
     
     if (!userId || idsToDelete.length === 0) {
@@ -156,7 +140,7 @@ export const useNotifications = () => {
       const errorMessage = error instanceof Error ? error.message : 'Failed to delete notifications';
       toast.error(errorMessage);
     }
-  }, [selectedIds, getCurrentUserId, deleteNotification, clearSelection, fetchNotifications]);
+  }, [selectedIds, userId, deleteNotification, clearSelection, fetchNotifications]);
 
   // Update filters and refetch
   const updateFilters = useCallback((newFilters: Partial<NotificationFilters>) => {
@@ -208,22 +192,16 @@ export const useUnreadCount = () => {
   const { unreadCount, setUnreadCount } = useNotificationStore();
   const { data: session } = useSession();
 
+  const userId = sessionUserId(session);
   const fetchUnreadCount = useCallback(async () => {
-    if (!session?.user?.email) return;
-
+    if (!userId) return;
     try {
-      // Get user ID first
-      const userResponse = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/users/email/${session.user.email}`);
-      const userData = await userResponse.json();
-      
-      if (userData?.id) {
-        const { unreadCount } = await notificationApi.getUnreadCount(userData.id);
-        setUnreadCount(unreadCount);
-      }
+      const result = await notificationApi.getUnreadCount(userId);
+      setUnreadCount(result.unreadCount);
     } catch (error) {
-      console.error('Error fetching unread count:', error);
+      console.error("Không thể đọc thông báo", error);
     }
-  }, [session?.user?.email, setUnreadCount]);
+  }, [userId, setUnreadCount]);
 
   // Auto-refresh unread count every 30 seconds
   useEffect(() => {
