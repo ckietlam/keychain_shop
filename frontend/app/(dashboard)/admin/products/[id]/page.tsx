@@ -1,5 +1,6 @@
 "use client";
 import { DashboardSidebar } from "@/components";
+import AdminProductImageInput from "@/components/AdminProductImageInput";
 import AdminProductCustomizationFields, {
   ProductCustomizationConfig,
   validateCustomizationConfig,
@@ -435,14 +436,11 @@ const DashboardProductDetails = ({ params }: DashboardProductDetailsProps) => {
               Ảnh đại diện chính (mainImage):
             </label>
             <div className="flex flex-wrap items-center gap-4">
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              <AdminProductImageInput
                 disabled={isUploadingMain}
-                className="file-input file-input-bordered file-input-sm w-full max-w-sm bg-[#FAF9F6]"
-                onChange={(e) => {
-                  const selectedFile = e.target.files?.[0];
-                  if (selectedFile) uploadMainImageFile(selectedFile);
+                className="max-w-sm"
+                onSelect={(file) => {
+                  if (file) uploadMainImageFile(file);
                 }}
               />
               {isUploadingMain && <span className="text-xs text-blue-600">Đang tải ảnh lên...</span>}
@@ -608,12 +606,10 @@ const DashboardProductDetails = ({ params }: DashboardProductDetailsProps) => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs text-gray-600 block mb-1">Chọn file ảnh:</label>
-                <input
-                  type="file"
-                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                <AdminProductImageInput
                   disabled={isUploadingGallery}
-                  className="file-input file-input-bordered file-input-sm w-full bg-white"
-                  onChange={(e) => setNewImageFile(e.target.files?.[0] || null)}
+                  className="max-w-full"
+                  onSelect={setNewImageFile}
                 />
               </div>
               <div>

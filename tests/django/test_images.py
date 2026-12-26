@@ -18,6 +18,45 @@ def picture():
     return SimpleUploadedFile("demo.png", PNG, content_type="image/png")
 
 
+@pytest.mark.parametrize(
+    "name, mime, content",
+    [
+        ("demo.png", "image/png", PNG),
+        ("demo.JPG", "image/jpeg", b"\xff\xd8\xff\xe0test"),
+    ],
+)
+def test_public_image_round_trip(tmp_path, settings, client, name, mime, content):
+    settings.PUBLIC_UPLOADS = tmp_path / "public"
+    settings.STORAGE_PROVIDER = "local"
+    result = upload(SimpleUploadedFile(name, content, content_type=mime))
+    url = result["url"]
+    response = client.get(url)
+    assert response.status_code == 200
+    assert response["Content-Type"] == mime
+    assert response["X-Content-Type-Options"] == "nosniff"
+    assert b"".join(response.streaming_content) == content
+    assert client.head(url).status_code == 200
+    assert client.post(url).status_code == 405
+
+    settings.STORAGE_PROVIDER = "azure"
+    assert client.get(url).status_code == 404
+
+
+def test_public_image_path_is_restricted(tmp_path, settings, client):
+    settings.STORAGE_PROVIDER = "local"
+    settings.PUBLIC_UPLOADS = tmp_path / "public"
+    settings.PRIVATE_UPLOADS = tmp_path
+    private = upload(picture(), "owner")
+    filename = private["key"].split("/")[-1]
+    for path in (
+        f"/uploads/{private['key']}",
+        f"/uploads/products/{filename}",
+        "/uploads/products/demo.html",
+        "/uploads/products/",
+    ):
+        assert client.get(path).status_code == 404
+
+
 @pytest.mark.django_db
 def test_uploads(tmp_path, settings):
     settings.PUBLIC_UPLOADS = tmp_path / "public"

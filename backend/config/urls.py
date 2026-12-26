@@ -3,10 +3,14 @@
 from django.urls import include, path
 
 from apps.accounts.auth_views import Login, Me, Register
-from apps.core.views import health, limits
+from apps.core.views import health, limits, product_image
 
 handler500 = "apps.core.exceptions.server_error"
-urlpatterns = [path("health", health), path("rate-limit-info", limits)]
+urlpatterns = [
+    path("health", health),
+    path("rate-limit-info", limits),
+    path("uploads/products/<str:filename>", product_image),
+]
 
 
 urlpatterns += [

@@ -1,5 +1,6 @@
 "use client";
 import { DashboardSidebar } from "@/components";
+import AdminProductImageInput from "@/components/AdminProductImageInput";
 import AdminProductCustomizationFields, {
   ProductCustomizationConfig,
   validateCustomizationConfig,
@@ -311,14 +312,11 @@ const AddNewProduct = () => {
               Ảnh đại diện chính (mainImage)
             </label>
             <div className="flex flex-wrap items-center gap-4">
-              <input
-                type="file"
-                accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+              <AdminProductImageInput
                 disabled={isUploadingMain}
-                className="file-input file-input-bordered file-input-sm w-full max-w-sm bg-[#FAF9F6]"
-                onChange={(e) => {
-                  const selectedFile = e.target.files?.[0];
-                  if (selectedFile) uploadFile(selectedFile);
+                className="max-w-sm"
+                onSelect={(file) => {
+                  if (file) uploadFile(file);
                 }}
               />
               {isUploadingMain && <span className="text-xs text-blue-600">Đang tải ảnh lên...</span>}
