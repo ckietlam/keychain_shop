@@ -60,7 +60,7 @@ UI chặn giảm dưới 1, xóa bằng nút riêng. Store có `stock || Infinit
 
 **Chi tiết chẩn đoán**. `@@lower_case_table_names=1`, introspection hiện đủ 10 bảng chữ thường nhưng `django_table_names(only_existing=True)` chỉ nhận customer_order_product. Trong transactional pytest, từ test_race[False] trở đi fixture trùng Móc khóa, test_parallel_ipn thấy hai Payment. Tách riêng từng case và chạy lại mode 2 xác nhận vấn đề dọn fixture, không suy rằng IPN tạo trùng tiền.
 
-**Newman**. Lần hai dùng schema collectionaudit + Django 3003. Tạo tối thiểu demo-category, demo-merchant, demo-product slug moc-khoa-khac-ten, demo-variant, demo-user, demo-order mã MK-260120-ABCD và demo-batch theo URL Postman. Chỉ thay baseUrl trong memory, giữ nguyên assertions. Không import dữ liệu thật. `test_checkout_http` là hàm trong `backend/tests/test_checkout.py:100`. `test_role_boundaries.py`, `test_tokens.py`, `test_payments.py`, `test_outbox.py` nằm trong 52 test.
+**Newman**. Lần hai dùng schema collectionaudit + Django 3003. Tạo tối thiểu demo-category, demo-merchant, demo-product slug moc-khoa-khac-ten, demo-variant, demo-user, demo-order mã MK-260120-ABCD và demo-batch theo URL Postman. Chỉ thay baseUrl trong memory, giữ nguyên assertions. Không import dữ liệu thật. `test_checkout_http` là hàm trong `tests/django/test_checkout.py:100`. `test_role_boundaries.py`, `test_tokens.py`, `test_payments.py`, `test_outbox.py` nằm trong 52 test.
 
 ## Phần còn lại và giới hạn
 

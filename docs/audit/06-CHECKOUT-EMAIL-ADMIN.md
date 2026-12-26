@@ -26,7 +26,7 @@ Edge dùng tài khoản A đã login. Các số bên dưới chụp **trước**
 
 A tạo trên web, B tạo qua DRF. Cả hai login Django và đọc me 200. Với JWT của A, dòng 8 cm gửi price=1 vẫn cho 55.000 + 30.000 = 85.000. Replay 201 cùng JSON, header true, đổi phone cùng key 422. A đọc chi tiết 200, lịch sử 1. B đọc 403, lịch sử 0. Guest 403 và lịch sử 401. Thiếu body, quantity=0, 11 khi stock=10, thiếu variant, sai product/variant đều 400. API **chấp nhận thiếu toàn bộ địa chỉ** với 201. Sáu chiếc 8 cm có subtotal 330.000, phí 0. Sau tất cả ca này có 4 đơn, 4 dòng, 4 payment, tồn 19/2/0, 4 email và 3 notification. Thử thêm sản phẩm không variant xem [tracker](04-ISSUE-TRACKER.md).
 
-`backend/tests/test_checkout.py:43–97` cho 2 yêu cầu tranh 1 chiếc, key khác cho 201 và 400, cùng key chỉ ghi 1 bộ. Giả lập lỗi enqueue → rollback, kho còn 1, không Order/Payment. Kết quả test phải đọc kèm [điều kiện chạy tách](03-FEATURE-AUDIT.md).
+`tests/django/test_checkout.py:43–97` cho 2 yêu cầu tranh 1 chiếc, key khác cho 201 và 400, cùng key chỉ ghi 1 bộ. Giả lập lỗi enqueue → rollback, kho còn 1, không Order/Payment. Kết quả test phải đọc kèm [điều kiện chạy tách](03-FEATURE-AUDIT.md).
 
 ## Email xác nhận
 

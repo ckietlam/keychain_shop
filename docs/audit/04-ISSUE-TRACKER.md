@@ -41,7 +41,7 @@
 
 - **Tái hiện**. Tạo fixture active, giá 10.000, inStock=0, không variant. Gọi `OrderService.checkout` quantity=1 trong transaction test rồi rollback. Nhận 201 tổng 40.000 thay vì từ chối. Đây là test service, UI có chặn. Không ảnh hưởng SKU seed có variant.
 - **Nguyên nhân và sửa**. `apps/orders/checkout.py:53–76` chỉ đưa kiểm tồn vào nhánh variant, `pricing.py:64–66` lấy giá Product. Khi không có variant bán được, kiểm in_stock và phân biệt sản phẩm đơn với sản phẩm có mọi variant inactive. Không coi cờ inStock là số lượng.
-- **Phạm vi**. checkout.py và `backend/tests/test_checkout.py`. Phụ thuộc quy ước sản phẩm đơn. 1–1,5 giờ. Rủi ro chặn preorder 10 cm. **Nghiệm thu**. Simple hết hàng trả 400, không tạo bản ghi, simple còn hàng được mua, inactive không lách yêu cầu variant, race và preorder vẫn qua.
+- **Phạm vi**. checkout.py và `tests/django/test_checkout.py`. Phụ thuộc quy ước sản phẩm đơn. 1–1,5 giờ. Rủi ro chặn preorder 10 cm. **Nghiệm thu**. Simple hết hàng trả 400, không tạo bản ghi, simple còn hàng được mua, inactive không lách yêu cầu variant, race và preorder vẫn qua.
 
 ### VAL-01 · COD thiếu địa chỉ vẫn tạo đơn qua API — VERIFIED FAIL theo nghiệp vụ giao hàng
 
@@ -71,8 +71,8 @@
 
 ### QA-01 · pytest native và fixture Newman — VERIFIED FAIL ở cấu hình ban đầu, VERIFIED PASS khi tách đúng
 
-- MySQL Windows case mode 1 → pytest 44 pass, 7 lỗi trùng categoryName và 1 Payment.MultipleObjectsReturned. `backend/tests/test_checkout.py:18–46`, `test_payments.py:69–115` dùng transactional DB, `apps/catalog/models.py:40–44` và `orders/models.py:116–117` dùng tên mixed case. Introspection chỉ nhận 1 bảng để flush. Datadir test mới mode 2 → **52/52**. Không đổi mode trên DB cũ.
-- `docs/api/run-collection.cjs:1–12` với seed_demo đơn thuần → 21/210 assertion fail. Collection yêu cầu demo-user, demo-order, demo-product, demo-batch cùng ID cũ. Tạo fixture riêng và chạy cùng collection → 210/210. `docs/api/frontend-smoke.cjs:8–10` còn tìm “Móc khóa khắc tên”, cờ false dù trang chuẩn hoạt động.
+- MySQL Windows case mode 1 → pytest 44 pass, 7 lỗi trùng categoryName và 1 Payment.MultipleObjectsReturned. `tests/django/test_checkout.py:18–46`, `test_payments.py:69–115` dùng transactional DB, `apps/catalog/models.py:40–44` và `orders/models.py:116–117` dùng tên mixed case. Introspection chỉ nhận 1 bảng để flush. Datadir test mới mode 2 → **52/52**. Không đổi mode trên DB cũ.
+- `tests/api/run-collection.cjs:1–12` với seed_demo đơn thuần → 21/210 assertion fail. Collection yêu cầu demo-user, demo-order, demo-product, demo-batch cùng ID cũ. Tạo fixture riêng và chạy cùng collection → 210/210. `tests/api/frontend-smoke.cjs:8–10` còn tìm “Móc khóa khắc tên”, cờ false dù trang chuẩn hoạt động.
 - Sửa hướng dẫn, thêm fixture test độc lập, assert theo slug hiện tại. Xem `apps/core/management/commands/seed_demo.py:19–56`. 1–2 giờ, phụ thuộc instance mới. Rủi ro ghi nhầm DB demo. **Nghiệm thu**. Hai lượt suite độc lập xanh và smoke kiểm được sản phẩm thật.
 
 ### UI-01 · Liên kết wishlist và prefetch — VERIFIED FAIL

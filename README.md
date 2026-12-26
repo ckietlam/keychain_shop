@@ -2,7 +2,7 @@
 
 Cửa hàng móc khóa in 3D. Next.js và NextAuth phục vụ website ở cổng 3000. Django REST Framework xử lý sản phẩm, đơn hàng, SePay và thông báo ở cổng 3001. Cả hai dùng cùng MySQL. Django quản lý cấu trúc bảng. Prisma chỉ tạo client cho phần tài khoản web.
 
-Xem [nhật ký Test-02 và sơ đồ luồng](docs/DOCUMENTATION.md), [tài liệu backend](docs/BACKEND_DOCUMENTATION.md) và [bàn giao migration](docs/migration/12-handoff.md). Thư mục `legacy/express-server/` giữ mã cũ để đối chiếu. Không chạy Express cùng DB của Django.
+Xem [nhật ký Test-02 và sơ đồ luồng](docs/test/DOCUMENTATION.md), [tài liệu backend](docs/BACKEND_DOCUMENTATION.md) và [bàn giao migration](docs/migration/12-handoff.md). Mã máy chủ Express cũ được lưu trong lịch sử Git.
 
 ## 1. Lấy mã nguồn trên Windows
 
@@ -160,7 +160,7 @@ Trong [Google Auth Platform](https://console.cloud.google.com/auth/overview), ch
 
 ## 7. Kiểm thử và lựa chọn Docker
 
-Xem [cách chạy Test-02](docs/DOCUMENTATION.md) để dùng DB riêng, thư giả lập và trình duyệt Edge. Các hướng dẫn [Newman và đối chiếu API](docs/migration/10-verification.md) thuộc giai đoạn migration.
+Bộ kiểm thử tập trung tại `tests/`. `tests/django/` chứa pytest và fixture. `tests/api/` chứa Postman, Newman và kiểm thử Edge. Xem [cách chạy Test-02](docs/test/DOCUMENTATION.md) để dùng DB riêng, thư giả lập và trình duyệt Edge. Các hướng dẫn [Newman và đối chiếu API](docs/test/10-verification.md) thuộc giai đoạn migration.
 
 Nếu dùng Docker Desktop với Linux containers thay cho bước cài backend local, chạy từ gốc repo.
 

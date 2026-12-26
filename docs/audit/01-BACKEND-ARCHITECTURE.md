@@ -21,7 +21,7 @@ Trạng thái gắn với khả năng ghi trong từng dòng. Các route phụ c
 |notifications|Worker, SMTP|Thông báo và outbox|notifications/views.py, outbox.py, worker.py, processoutbox|DB, process riêng, SMTP|Có|VERIFIED PASS mail local, UI thông báo lỗi|
 |Dashboard|Next.js + proxy|Users, đơn, thẻ tổng quan|app/(dashboard)/admin/page.tsx|Session Admin|API danh sách và thống kê đơn|MOCK / UI ONLY cho thẻ|
 |DB|MySQL 8.0.46, utf8mb4|9 bảng ứng dụng, 1 bảng migrations|backend/apps/*/migrations/0001_initial.py|MySQL native hoặc container|Django sở hữu DDL|VERIFIED PASS native|
-|Express cũ|Node/Express, Prisma|Đối chiếu lịch sử|legacy/express-server/app.js|Môi trường riêng|Không|IMPLEMENTED BUT UNVERIFIED|
+|Express cũ|Node/Express, Prisma|Đối chiếu lịch sử|Lịch sử Git|Môi trường đối chiếu riêng|Không|BẢN LỊCH SỬ|
 
 ## Sơ đồ triển khai logic
 
@@ -140,8 +140,8 @@ classDiagram
 |Nguồn|Kết luận đối chiếu|
 |---|---|
 |README, BACKEND_DOCUMENTATION, 12-handoff, diagrams/architecture, flows, data-dictionary|Đúng vai trò hai runtime và 9+1 bảng. Chưa phải hướng dẫn đủ cho SMTP và proxy trên máy mới. Tài liệu nói Node 22, Python 3.12. Phiên này thử Node 26 và Python 3.13|
-|00-discovery, 01-plan|102 phương thức Express cũ và thêm 3 auth Django. Mapping là kế hoạch. Ví dụ core/idempotency.py và tests/legacy không tồn tại như bảng, code hiện ở orders/checkout.py và backend/tests|
+|00-discovery, 01-plan|102 phương thức Express cũ và thêm 3 auth Django. Mapping là kế hoạch. Ví dụ core/idempotency.py và tests/legacy không tồn tại như bảng, code hiện ở orders/checkout.py và tests/django|
 |09-data|ID snapshot cũ khác seed. Event, Wishlist và audit log archive theo import_legacy.py:226. Không tái chứng thực restore|
 |10-verification, 13-feature-regression|Các số 50 rồi 52, 210 assertions là lịch sử. Xem [bảng chạy mới](03-FEATURE-AUDIT.md)|
 |divergences D01–D13|Giữ thay đổi giới hạn, phân quyền, lọc giá vốn, guest checkout, owner, sửa dòng, IPN, outbox. D08 giải thích API bỏ userId tự khai. UI chưa cung cấp identity đúng là vấn đề riêng|
-|docs/api/openapi.yaml và Postman|OpenAPI 3.1 dạng JSON hợp lệ, đếm 105 method/path. Collection 26 Guest, 13 User, 66 Admin. Phần lớn ca ghi dùng input thiếu. Không phải bằng chứng mọi tính năng chạy qua UI|
+|docs/openapi.yaml và Postman|OpenAPI 3.1 dạng JSON hợp lệ, đếm 105 method/path. Collection 26 Guest, 13 User, 66 Admin. Phần lớn ca ghi dùng input thiếu. Không phải bằng chứng mọi tính năng chạy qua UI|

@@ -19,7 +19,7 @@ Các đường dẫn apps dưới backend và app dưới frontend. Cột giờ 
 |16,5–18h|F. Cách ly giỏ CART-01|app/_zustand/store.ts, Header.tsx, HeaderTop.tsx, useSessionTimeout.ts|Quyết định giữ hay xóa giỏ guest|1 + 0,5h|Logout không đưa giỏ A cho B, refresh đúng chủ, mua xong clear|Mất giỏ lúc login. Hoãn đồng bộ đa thiết bị|
 |18–25h|G. Dự phòng và nghỉ|Tracker, log đã loại dữ liệu riêng tư|Kết quả A–F|Tối đa 1 + 0,5h xử lý phát sinh, giữ 5,5h nghỉ|Baseline mandatory ổn định|Không nhận feature mới. Chỉ xem UI-02 nếu gây crash|
 |25–29,5h|H. Học và diễn tập|01, 02, 06, 09, phiên bản code sau sửa|Đóng phạm vi code|3 + 1,5h|Tự giải thích 2 call stack, 4 nguyên lý, race, số liệu thật, làm 2 bài tập|Đọc thuộc nhưng không tìm được dòng. Không cắt dưới 4h|
-|29,5–34h|I. Integration, backup, đóng gói và nộp|backend/tests, docs/api, migrations, lockfiles, hướng dẫn nộp|Bản chốt, 2 profile browser|2h backup/đóng gói/nộp + 2,5h test|Chạy từ bản sạch, mở lại gói, xác nhận nộp thành công|Quên migration/asset, lẫn secret. Không cắt dưới 4h|
+|29,5–34h|I. Integration, backup, đóng gói và nộp|tests/django, tests/api, migrations, lockfiles, hướng dẫn nộp|Bản chốt, 2 profile browser|2h backup/đóng gói/nộp + 2,5h test|Chạy từ bản sạch, mở lại gói, xác nhận nộp thành công|Quên migration/asset, lẫn secret. Không cắt dưới 4h|
 
 ## Tiêu chí chuyển batch
 

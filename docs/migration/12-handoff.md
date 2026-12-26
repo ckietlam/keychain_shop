@@ -1,15 +1,15 @@
 # Vận hành Craft3D
 
-Django quản lý dữ liệu trong MySQL. Next.js phục vụ giao diện và đăng nhập. Bản Express trong `legacy/express-server/` dùng để đối chiếu API.
+Django quản lý dữ liệu trong MySQL. Next.js phục vụ giao diện và đăng nhập. Bản Express từng dùng để đối chiếu API có trong lịch sử Git.
 
 | Hạng mục | Bằng chứng |
 |---|---|
 | Cấu hình và khởi động | [README](../../README.md) |
 | Thiết kế, mô hình và luồng | [Tài liệu backend](../BACKEND_DOCUMENTATION.md) |
-| Danh mục HTTP | [OpenAPI](../api/openapi.yaml) và [Postman](../api/craft3d.postman_collection.json) |
+| Danh mục HTTP | [OpenAPI](../openapi.yaml) và [Postman](../../tests/api/craft3d.postman_collection.json) |
 | Nhập dữ liệu hai lần và restore | [Báo cáo dữ liệu](09-data.md) |
-| Kiểm thử và chênh lệch | [Đối chiếu API](10-verification.md) |
-| Kiểm thử giao diện | [Trang sản phẩm và camera](13-feature-regression.md) |
+| Kiểm thử và chênh lệch | [Đối chiếu API](../test/10-verification.md) |
+| Kiểm thử giao diện | [Trang sản phẩm và camera](../test/13-feature-regression.md) |
 
 ## Mã lỗi
 

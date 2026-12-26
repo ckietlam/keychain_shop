@@ -244,9 +244,9 @@ Push-Location backend
 & "$lab\v\Scripts\ruff.exe" check .
 & $py -m pytest -q
 Pop-Location
-npm.cmd ci --prefix docs/api --ignore-scripts --no-audit --no-fund
-node docs/api/catalog-try-on.cjs
-node docs/api/frontend-smoke.cjs
+npm.cmd ci --prefix tests/api --ignore-scripts --no-audit --no-fund
+node tests/api/catalog-try-on.cjs
+node tests/api/frontend-smoke.cjs
 ```
 
 - DB lỗi → kiểm PID, port, DB_NAME và DATABASE_URL. Không migrate để thử. Đường dẫn có dấu làm mysqld lỗi trên máy này, dùng đường dẫn ASCII hoặc ShortPath. PowerShell dùng `--host=127.0.0.1`.

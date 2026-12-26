@@ -73,4 +73,4 @@ backend/uploads/
 backend/backups/
 frontend/public/uploads/products/
 frontend/public/vision/vision_wasm*
-docs/api/.runner/
+/tests/api/.runner/

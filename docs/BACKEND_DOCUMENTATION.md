@@ -38,7 +38,7 @@ Chín bảng nghiệp vụ gồm `User`, `CatalogEntry`, `Product`, `ProductVari
 
 ## 6. API và Postman
 
-[OpenAPI 105 phương thức và tuyến](api/openapi.yaml) là danh mục URL, biến đường dẫn và vai trò. [Postman collection](api/craft3d.postman_collection.json) chứa request mẫu đọc hoặc ghi với dữ liệu thiếu. [Environment local](api/local.postman_environment.json) để trống khóa. [Khảo sát từng endpoint Express và tham số](migration/00-discovery.md) dùng cùng [ma trận quyền](migration/01-plan.md) để tra hợp đồng chi tiết. Với payload tạo hoặc cập nhật thành công, xem serializer và test tương ứng trong `backend/tests/`.
+[OpenAPI 105 phương thức và tuyến](openapi.yaml) là danh mục URL, biến đường dẫn và vai trò. [Postman collection](../tests/api/craft3d.postman_collection.json) chứa request mẫu đọc hoặc ghi với dữ liệu thiếu. [Environment local](../tests/api/local.postman_environment.json) để trống khóa. [Khảo sát từng endpoint Express và tham số](migration/00-discovery.md) dùng cùng [ma trận quyền](migration/01-plan.md) để tra hợp đồng chi tiết. Với payload tạo hoặc cập nhật thành công, xem serializer và test tương ứng trong `tests/django/`.
 
 | Nhóm | Thao tác mẫu | Kỳ vọng |
 |---|---|---|
@@ -50,7 +50,7 @@ Chín bảng nghiệp vụ gồm `User`, `CatalogEntry`, `Product`, `ProductVari
 | IPN | POST /api/payments/sepay/ipn với khóa cổng và dữ liệu giao dịch | 200 nếu hợp lệ hoặc replay, 400 nếu sai số tiền |
 | CSV | POST /api/admin/bulk-upload multipart field file | 201, batchId và lỗi từng dòng |
 
-Các mã chính gồm 400 cho dữ liệu thiếu hoặc sai, 401 cho thiếu xác thực, 403 cho thiếu quyền, 404 cho bản ghi không tồn tại, 409 cho xung đột và 429 cho quá giới hạn. Một số route cũ giữ mã riêng. Lỗi JSON thường có error và details. Xem hạn mức thực tại `GET /rate-limit-info`. Chạy Newman theo [báo cáo kiểm thử](migration/10-verification.md).
+Các mã chính gồm 400 cho dữ liệu thiếu hoặc sai, 401 cho thiếu xác thực, 403 cho thiếu quyền, 404 cho bản ghi không tồn tại, 409 cho xung đột và 429 cho quá giới hạn. Một số route cũ giữ mã riêng. Lỗi JSON thường có error và details. Xem hạn mức thực tại `GET /rate-limit-info`. Chạy Newman theo [báo cáo kiểm thử](test/10-verification.md).
 
 ## 7. Thiết kế hướng đối tượng
 
@@ -58,7 +58,7 @@ Model và service giữ nghiệp vụ, `APIView` điều phối và serializer h
 
 ## 8. Kiểm thử
 
-Xem [báo cáo](migration/10-verification.md) và [kết quả từng probe](api/parity-probes.json). Newman qua 210 assertion cho 105 yêu cầu. Đối chiếu trước chuẩn hóa cuối ghi nhận 92/102 mã HTTP và 33/102 cả mã lẫn JSON trùng. Edge kiểm shop, đăng ký, Credentials và proxy đơn cá nhân. Các thao tác giỏ hàng, COD và quản trị qua UI, SePay sandbox thật, Google, Azure và SMTP thật cần thêm xác minh.
+Xem [báo cáo](test/10-verification.md) và [kết quả từng probe](test/parity-probes.json). Newman qua 210 assertion cho 105 yêu cầu. Đối chiếu trước chuẩn hóa cuối ghi nhận 92/102 mã HTTP và 33/102 cả mã lẫn JSON trùng. Edge kiểm shop, đăng ký, Credentials và proxy đơn cá nhân. Các thao tác giỏ hàng, COD và quản trị qua UI, SePay sandbox thật, Google, Azure và SMTP thật cần thêm xác minh.
 
 ## 9. Phụ lục
 

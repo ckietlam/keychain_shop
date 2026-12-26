@@ -1,6 +1,6 @@
 # API và phân quyền
 
-Ma trận dùng cho bộ kiểm thử trong `docs/api`. Xem [khác biệt giữa Express và Django](divergences.md) để tra cứu các thay đổi về quyền và điều kiện nghiệp vụ.
+Ma trận dùng cho bộ kiểm thử trong `tests/api`. Xem [khác biệt giữa Express và Django](divergences.md) để tra cứu các thay đổi về quyền và điều kiện nghiệp vụ.
 
 |Phương thức và URL|Cũ|Guest|User|Admin|Điều kiện|
 |---|---|---|---|---|---|

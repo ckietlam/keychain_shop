@@ -25,8 +25,8 @@
 
 |Nguồn|Phép kiểm|Kết quả|
 |---|---|---|
-|Documentation|`docs/migration/13-feature-regression.md`|Dùng để lập ca kiểm, chưa chứng minh máy hiện tại|
-|Browser E2E|`node docs/api/catalog-try-on.cjs` từ root bản sao|PASS Hero, popup, mô phỏng NotAllowedError, bật/tắt camera giả, từ chối TXT, nhận JPEG, chỉnh tay và vị trí, tải PNG, 1:1, đổi chiều cao, ẩn/hiện thước, đủ 5 vật, chọn 10 cm → đóng và 65.000, slug lạ|
+|Documentation|`docs/test/13-feature-regression.md`|Dùng để lập ca kiểm, chưa chứng minh máy hiện tại|
+|Browser E2E|`node tests/api/catalog-try-on.cjs` từ root bản sao|PASS Hero, popup, mô phỏng NotAllowedError, bật/tắt camera giả, từ chối TXT, nhận JPEG, chỉnh tay và vị trí, tải PNG, 1:1, đổi chiều cao, ẩn/hiện thước, đủ 5 vật, chọn 10 cm → đóng và 65.000, slug lạ|
 |Browser E2E bổ sung|Chặn request trình duyệt ngoài localhost, dùng ảnh front-back, đọc file thực|PNG có chữ ký 89504e470d0a1a0a, xem trực tiếp thấy thẻ và vòng treo chồng lên ảnh bàn tay. Chọn 8 cm → thêm 1 dòng 55.000. Không chỉ kiểm tên file|
 |Network|`vision_wasm_internal.js`, `vision_wasm_internal.wasm`, `hand_landmarker.task`|Cả ba 200. Console có INFO XNNPACK qua kênh error, không thấy lỗi tải model. Không có lỗi CORS ảnh demo|
 

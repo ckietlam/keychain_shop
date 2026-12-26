@@ -1,4 +1,6 @@
-# API Express trong legacy/express-server
+# Khảo sát API Express trước khi chuyển sang Django
+
+Tài liệu này ghi lại cấu trúc của phiên bản Express lưu trong lịch sử Git.
 
 Nguồn server/app.js:54–207, server/routes và server/controllers (tên file .js trong bảng). Mỗi dòng là một phương thức đăng ký, bỏ dấu / cuối. Không đếm HEAD/OPTIONS tự sinh, wildcard 404 hay wishlist bị tắt. Cột cuối dẫn tới chi tiết theo hàm ở bảng kế tiếp.
 
